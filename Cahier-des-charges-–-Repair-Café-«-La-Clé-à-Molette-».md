@@ -95,6 +95,16 @@ Au niveau des parties prenantes :
 - Numérisation des fiches papier existantes
 - Gestion des dons d'objets.
 
+**Périmètre du MVP (démonstration du 02/11/2026) :**
+
+Le MVP couvre le déroulement d'une session de réparation, de l'arrivée d'un objet à l'accueil jusqu'au résultat noté par le réparateur. Il comprend uniquement les fonctionnalités indispensables :
+
+- **F-01** : Enregistrer les informations d'un objet à l'accueil
+- **F-02** : Consultation des données pour les réparateurs (qui travaille sur quoi)
+- **F-03** : Compléter une fiche (diagnostic et résultat)
+
+Les coordonnées des visiteurs ne sont pas collectées dans le MVP : les champs téléphone et e-mail ne sont ajoutés qu'avec F-07, afin de respecter le RGPD (RM-05, RM-08).
+
 ### 2.4. Règles métier
 
 - **RM-01** : Le réparateur choisit l'objet dont il s'occupe.
@@ -166,10 +176,10 @@ Ce tableau reprend la liste de toutes les fonctionnalités, avec les intervenant
 | F-01 | Enregistrer les informations d'un objet à l'accueil | Bénévoles de l'accueil | Indispensable |
 | F-02 | Consultation des données pour les réparateurs | Réparateurs, coordinatrice | Indispensable |
 | F-03 | Compléter une fiche (diagnostic et résultat) | Réparateurs | Indispensable |
-| F-04 | Rechercher une fiche | Réparateurs, bénévoles de l'accueil, coordinatrice | Indispensable |
+| F-04 | Rechercher une fiche | Réparateurs, bénévoles de l'accueil, coordinatrice | Souhaitable |
 | F-05 | Afficher les indicateurs de la session | Coordinatrice | Souhaitable |
 | F-06 | Générer le rapport imprimable pour la commune | Coordinatrice | Souhaitable |
-| F-07 | Gérer les coordonnées des visiteurs | Coordinatrice, bénévoles de l'accueil | Indispensable |
+| F-07 | Gérer les coordonnées des visiteurs | Coordinatrice, bénévoles de l'accueil | Souhaitable |
 | F-08 | Sauvegarde automatique des données | Système | Souhaitable |
 | F-09 | Rappel pour les objets « à suivre » | Coordinatrice | Optionnelle |
 
@@ -245,7 +255,7 @@ Priorités : **indispensable**, **souhaitable**, **optionnelle** (si le temps le
 |---|---|
 | **Auteur** | Louis Degand |
 | **Acteur(s)** | Coordinatrice, bénévoles de l'accueil et réparateurs |
-| **Priorité** | Indispensable |
+| **Priorité** | Souhaitable |
 | **Description** | Les réparateurs, bénévoles de l'accueil ainsi que la coordinatrice peuvent rechercher sans difficulté une fiche liée à un objet. |
 
 **Exigences**
@@ -302,7 +312,7 @@ Priorités : **indispensable**, **souhaitable**, **optionnelle** (si le temps le
 |---|---|
 | **Auteur** | Louis Degand |
 | **Acteur(s)** | Coordinatrice et bénévoles de l'accueil |
-| **Priorité** | Indispensable |
+| **Priorité** | Souhaitable |
 | **Description** | Les coordonnées ne sont enregistrées qu'avec l'accord des visiteurs et sont supprimées automatiquement après un an à partir de leur dernière visite. |
 
 **Exigences**
