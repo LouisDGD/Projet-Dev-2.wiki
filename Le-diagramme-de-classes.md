@@ -81,3 +81,36 @@ L'énumération `Resultat` permet de représenter la conclusion de l'interventio
 La distinction entre `Etat` et `Resultat` est importante : l'état représente l'avancement de l'intervention, tandis que le résultat représente sa conclusion.
 
 Une fiche peut ainsi être terminée avec différents résultats.
+
+## Les attributs
+
+### Encapsulation
+
+Les attributs du diagramme sont privés, comme l'indique le symbole `-`.
+
+On évite la modification des attributs hors de la classe et on leur donne un semblant de protection.
+
+Par exemple, la classe `Fiche` dispose de plusieurs méthodes(setter) qui permettent de modifier certaines informations :
+
+- `prendre_en_charge(reparateur: Reparateur)` : attribue un réparateur à une fiche.
+- `modifier_diagnostic(diagnostic: str)` : permet de modifier le diagnostic établi.
+- `modifier_resultat(resultat: Resultat)` : permet de renseigner ou modifier le résultat de l'intervention.
+
+### Attributs optionnels
+
+Certains attributs utilisent la notation `X | None`, qui indique qu'il peut être créer sans cette information.
+
+Par exemple, `Fiche` :
+
+| Attribut | Justification |
+|---|---|
+| `marque: str \| None` | La marque d'un objet peut être inconnue. |
+| `reparateur: Reparateur \| None` | Aucun réparateur n'est spécialement attribué lors de l'enregistrement. |
+| `diagnostic: str \| None` | Le diagnostic nécessite de passer par un réparateur. |
+| `resultat: Resultat \| None` | Le résultat dépend du passage par le réparateur. |
+| `piece_attendue: str \| None` | Une pièce n'est pas spécialement nécessaire. |
+
+## Points encore ouverts
+
+- **Calcul des statistiques.** Mme Moreau ne nous a pas donné la liste pour le calcul.
+- ** À déterminer...
