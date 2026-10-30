@@ -135,7 +135,7 @@ Les coordonnées des visiteurs ne sont pas collectées dans le MVP : les champs 
 
 
 #### D-02 — Fiche de réparation
-- **Contenu** : visiteur concerné (D-01) ; type d'objet (D-03) ; description de la panne ; nom du réparateur ; marque de l'objet (facultative) ; diagnostic ; résultat (réparé, non réparable, à suivre) ; pièce attendue (facultative, si à suivre) ; état (en attente, en cours, terminé)
+- **Contenu** : numéro d'identification ; date d'arrivée ; visiteur concerné (D-01) ; type d'objet (D-03) ; description de la panne ; son réparateur ; marque de l'objet (facultative) ; diagnostic ; résultat (réparé, non réparable, à suivre) ; pièce attendue (facultative, si à suivre) ; état (en attente, en cours, terminé)
 - **Volume** : 30 à 40 en moyenne avec un pic jusqu'à 50 à Noël.
 - **Origine** : créée à l’accueil, puis complétée par le réparateur. Reprise du fichier Excel existant (optionnel).
 - **Conservation** : illimitée
@@ -150,7 +150,7 @@ Les coordonnées des visiteurs ne sont pas collectées dans le MVP : les champs 
 | *Ajout du diagnostic et du résultat* | *Réparateur* | *F-03* |
 
 #### D-03 — Tableau de poids moyens par type d'objet
-- **Contenu** : nom du type d'objet ; catégorie de l'objet ; poids moyen en kg
+- **Contenu** : catégorie de l'objet ; poids moyen en kg
 - **Volume** : liste fixe de quelques dizaines de types (à confirmer avec Q-09)
 - **Origine** : tableau de poids moyens du réseau des Repair Cafés, fourni par Mme Moreau.
 - **Conservation** : tant que l’application est utilisée.
