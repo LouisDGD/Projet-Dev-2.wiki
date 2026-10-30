@@ -41,7 +41,7 @@ Une composition est retenue lorsque la partie n'a pas d'existence propre en deho
 
 Une dépendance (flèche en pointillés) indique qu'une classe utilise une autre de façon temporaire (paramètre, valeur de retour, objet créé puis transmis), sans la conserver comme attribut. Elle ne porte donc ni multiplicité ni rôle.
 
-|Relation|Justification|
+|Dépendance|Justification|
 |-|-|
 |**Sauvegarde** copie **réparateur**|Une sauvegarde existe obligatoirement en un exemplaire mais peut exister en plusieurs, et il copie les données de Réparateur qui peut ne pas exister|
 |**Sauvegarde** copie **Visiteur**|Une sauvegarde existe obligatoirement en un exemplaire mais peut exister en plusieurs, et il copie les données de Visiteur qui peut ne pas exister|
