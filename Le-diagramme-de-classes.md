@@ -36,11 +36,15 @@ Une composition est retenue lorsque la partie n'a pas d'existence propre en deho
 |**Fiche** contient **Visiteur**|1 … \* / 1|Un visiteur existe d'office, et est obligatoirement lié a une fiche au minimum, mais il peut etre lié a n fiche d'où le 1 … \*|
 |**Reparateur** s'occupe de **Fiche**|0 … 1 / 0 … \*|Un réparateur peut ou peut ne pas être renseigné, et il s'occupe soit d'aucun objet, soit d'un objet soit de plusieurs objets, d'où le 0 … \*|
 |**TypeObjet** fait partie de **Fiche**|1 / 0 … \*|Un objet a obligatoirement un type (exemple un ordinateur est de type électronique), mais un type n'est pas obligatoirement assigné a une fiche.|
-|**Sauvegarde** copie **réparateur**|1 … \* / 0 …\*|Une sauvegarde existe obligatoirement en un exemplaire mais peut exister en plusieurs, et il copie les données de Réparateur qui peut ne pas exister|
-|**Sauvegarde** copie **Visiteur**|1 … \* / 0 …\*|Une sauvegarde existe obligatoirement en un exemplaire mais peut exister en plusieurs, et il copie les données de Visiteur qui peut ne pas exister|
-|**Sauvegarde** copie **RapportCommune**|1 … \* / 0 …\*|Une sauvegarde existe obligatoirement en un exemplaire mais peut exister en plusieurs, et il copie les données du RapportCommune qui peut ne pas exister|
-|Sauvegarde copie RegistreFiches|1 … \* / 0 …\*|Une sauvegarde existe obligatoirement en un exemplaire mais peut exister en plusieurs, et il copie les données du RegistreFiches qui peut ne pas exister|
-|**RapportCommune** contient **LigneRapport**|1 / 0 … \*|Un rapportCommune se doit d'exister mais peut etre vide et donc contenir aucune ligne de rapport d'où le 0 … \*, mais il peut aussi etre rempli et d'où le \* |
 
+## Les dépendances.
 
+Une dépendance (flèche en pointillés) indique qu'une classe utilise une autre de façon temporaire (paramètre, valeur de retour, objet créé puis transmis), sans la conserver comme attribut. Elle ne porte donc ni multiplicité ni rôle.
 
+|Relation|Justification|
+|-|-|
+|**Sauvegarde** copie **réparateur**|Une sauvegarde existe obligatoirement en un exemplaire mais peut exister en plusieurs, et il copie les données de Réparateur qui peut ne pas exister|
+|**Sauvegarde** copie **Visiteur**|Une sauvegarde existe obligatoirement en un exemplaire mais peut exister en plusieurs, et il copie les données de Visiteur qui peut ne pas exister|
+|**Sauvegarde** copie **RapportCommune**|Une sauvegarde existe obligatoirement en un exemplaire mais peut exister en plusieurs, et il copie les données du RapportCommune qui peut ne pas exister|
+|Sauvegarde copie RegistreFiches|Une sauvegarde existe obligatoirement en un exemplaire mais peut exister en plusieurs, et il copie les données du RegistreFiches qui peut ne pas exister|
+|**RapportCommune** contient **LigneRapport**|Un rapportCommune se doit d'exister mais peut etre vide et donc contenir aucune ligne de rapport d'où le 0 … \*, mais il peut aussi etre rempli et d'où le \*|
