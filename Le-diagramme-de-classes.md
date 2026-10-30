@@ -113,4 +113,4 @@ Par exemple, `Fiche` :
 ## Points encore ouverts
 
 - **Calcul des statistiques.** Mme Moreau ne nous a pas donné la liste pour le calcul.
-- ** À déterminer...
+- **À déterminer...**
