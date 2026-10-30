@@ -253,7 +253,7 @@ Priorités : **indispensable**, **souhaitable**, **optionnelle** (si le temps le
 
 **Exigences**
 - **EF-03.1** : Le réparateur saisit un diagnostic.
-- **EF-03.2** : Le réparateur saisit un statut pour la réparation (en cours, réparé, non-réparable, à suivre – pièce manquante).
+- **EF-03.2** : Le réparateur saisit un statut pour la réparation (réparé, non-réparable, à suivre (pièce manquante nécessaire).
 
 **Critères d'acceptation**
 - **EF-03.1** : Le diagnostic saisi par le réparateur est affiché.
