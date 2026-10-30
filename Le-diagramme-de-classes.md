@@ -1,6 +1,22 @@
 # Diagramme de classes
 <img width="1433" height="1242" alt="V1 drawio" src="https://github.com/user-attachments/assets/9a925508-94b2-4f86-aaf7-fbcb008646eb" />
 
+## Légende des éléments UML
+
+- **Classes** : représentent les principales entités du système et regroupent leurs attributs et méthodes.
+- **Attributs précédés de `-`** : attributs privés, accessibles uniquement à l'intérieur de la classe.
+- **Méthodes précédées de `+`** : opérations publiques accessibles depuis d'autres classes.
+- **Énumérations** : ensembles prédéfinis de valeurs, notamment `Etat` et `Resultat`.
+- **Multiplicités** : indiquent le nombre d'instances pouvant participer à une relation (`1`, `0..1`, `0..*`, `1..*`).
+- **Associations** : représentent les liens entre les objets du système.
+- **Dépendances** : représentent l'utilisation d'une classe par une autre, sans nécessairement conserver une référence permanente.
+- **Types Python** : `str`, `int`, `float`, `bool`, `datetime`, `list`, `tuple` et `X | None`.
+- **Valeurs optionnelles (`X | None`)** : indiquent qu'un attribut peut ne pas encore avoir de valeur.
+
+---
+
+# Explications et justification des choix de modélisation
+
 ## Vue d'ensemble.
 
 
