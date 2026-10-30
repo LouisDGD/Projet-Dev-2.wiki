@@ -313,7 +313,7 @@ Priorités : **indispensable**, **souhaitable**, **optionnelle** (si le temps le
 - **EF-06.3** : La coordinatrice peut relire les rapports avant impression.
 
 **Critères d'acceptation**
-- **EF-06.1** : Le document est correctement mis en page et correspond bien à la période renseignée.
+- **EF-06.1** : Le document est correctement mis en page et correspond bien à l'année mentionnée.
 - **EF-06.2** : Les nombres sont corrects et correspondent aux chiffres réels.
 - **EF-06.3** : Les rapports sont affichés avant impression.
 
