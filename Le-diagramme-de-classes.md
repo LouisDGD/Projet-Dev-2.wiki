@@ -1,6 +1,6 @@
 # Diagramme de classes
 
-<img width="1433" height="1242" alt="V1 drawio" src="https://github.com/user-attachments/assets/656714b5-2bad-4fb7-b4ab-e28de344c11b" />
+<img width="1433" height="1242" alt="V1 drawio" src="https://github.com/user-attachments/assets/2e049f3a-ba6f-443c-862a-f454bcf0c05d" />
 
 ## Légende des éléments UML
 
