@@ -1,15 +1,14 @@
 # Diagramme de classes
 <img width="1433" height="1242" alt="V1 drawio" src="https://github.com/user-attachments/assets/9a925508-94b2-4f86-aaf7-fbcb008646eb" />
 
-#### Vue d'ensemble.
-
+## Vue d'ensemble.
 
 
 Le diagramme d'organise autour d'une chaine de possession, le **Registre des Fiches** contient les **fiches**, qui elles mêmes contiennent les **visiteurs**. En parallèle, les **réparateurs** s'occupent des fiches et réparent les objets d'un certain **type** qui font partie des fiches. Le registre des fiches est aussi utilisé pour le **Rapport de la commune** qui est constitué de toutes ses **lignes spécifiques**, le registre sert aussi a faire une copie pour la **sauvegarde**, qui copie aussi le rapport pour la commune, les Types d'objets et les réparateurs.
 
 
 
-#### Les compositions.
+## Les compositions.
 
 Une composition est retenue lorsque la partie n'a pas d'existence propre en dehors du tout : elle lui appartient de façon exclusive et disparaît avec lui.
 
