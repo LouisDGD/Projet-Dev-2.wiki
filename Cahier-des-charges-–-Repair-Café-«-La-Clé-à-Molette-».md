@@ -120,7 +120,7 @@ Les coordonnées des visiteurs ne sont pas collectées dans le MVP : les champs 
 ### 2.5. Données
 
 #### D-01 — Visiteur
-- **Contenu** : nom du visiteur ; numéro de téléphone, e-mail (les deux sont facultatifs, voir RM-05), utilisés uniquement pour prévenir le visiteur de venir avec la pièce nécessaire à la réparation.
+- **Contenu** : nom du visiteur ; prénom du visiteur ; numéro de téléphone, e-mail (les deux sont facultatifs, voir RM-05), utilisés uniquement pour prévenir le visiteur de venir avec la pièce nécessaire à la réparation.
 - **Volume** : 30 à 40 en moyenne avec un pic jusqu'à 50 à Noël.
 - **Origine** : saisie dans le système et reprise du fichier Excel existant (optionnel).
 - **Conservation** : 365 jours compris (RM-08)
@@ -160,6 +160,19 @@ Les coordonnées des visiteurs ne sont pas collectées dans le MVP : les champs 
 | *Consulter le poids des objets* | *Coordinatrice* | *F-06* |
 | *Consulter le type d'objet* | *Bénévole de l'accueil* | *F-01* |
 | *Modifier si changement de la liste* | *Coordinatrice* | - |
+
+#### D-04 — Réparateur
+- **Contenu** : nom du réparateur ; prénom du réparateur ; spécialité
+- **Volume** : 20 pour l'instant
+- **Origine** : Fourni par Mme Moreau puis ajout par Mme Moreau
+- **Conservation** : tant que l’application est utilisée.
+
+| *Opération* | *Acteur* | *Fonctionnalité* |
+| --- | --- | --- |
+| *Consulter son nom pour l'ajout à la prise en charge d'un objet * | *Réparateur* | *F-02* |
+| *Consulter le réparateur en charge de l'objet * | *Bénévole de l'accueil, coordinatrice* | *F-02* |
+| *Ajouter, supprimer ou modifier un réparateur* | *Coordinatrice* | *-* |
+| *Sauvegarder / restaurer* | *Système (sauvegarde), coordinatrice (restauration)* | *F-08* |
 
 ---
 
