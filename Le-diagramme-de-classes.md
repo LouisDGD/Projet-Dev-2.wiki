@@ -1,2 +1,31 @@
 # Diagramme de classes
 <img width="1433" height="1242" alt="V1 drawio" src="https://github.com/user-attachments/assets/9a925508-94b2-4f86-aaf7-fbcb008646eb" />
+
+#### Vue d'ensemble.
+
+
+
+Le diagramme d'organise autour d'une chaine de possession, le **Registre des Fiches** contient les **fiches**, qui elles mêmes contiennent les **visiteurs**. En parallèle, les **réparateurs** s'occupent des fiches et réparent les objets d'un certain **type** qui font partie des fiches. Le registre des fiches est aussi utilisé pour le **Rapport de la commune** qui est constitué de toutes ses **lignes spécifiques**, le registre sert aussi a faire une copie pour la **sauvegarde**, qui copie aussi le rapport pour la commune, les Types d'objets et les réparateurs.
+
+
+
+#### Les compositions.
+
+Une composition est retenue lorsque la partie n'a pas d'existence propre en dehors du tout : elle lui appartient de façon exclusive et disparaît avec lui.
+
+
+
+|Relation|Multiplicité|Justification|
+|-|-|-|
+|**RegistreFiche** contient **Fiche**|1 / 0 … \*|Une fiche n'existe que dans le registre, qui le crée lors de son ajout (F-01) et le supprime lors de son retrait. le registre peut etre vide au départ, d'où le 0 … \*|
+|**Fiche** contient **Visiteur**|1 … \* / 1|Un visiteur existe d'office, et est obligatoirement lié a une fiche au minimum, mais il peut etre lié a n fiche d'où le 1 … \*|
+|**Reparateur** s'occupe de **Fiche**|0 … 1 / 0 … \*|Un réparateur peut ou peut ne pas être renseigné, et il s'occupe soit d'aucun objet, soit d'un objet soit de plusieurs objets, d'où le 0 … \*|
+|**TypeObjet** fait partie de **Fiche**|1 / 0 … \*|Un objet a obligatoirement un type (exemple un ordinateur est de type électronique), mais un type n'est pas obligatoirement assigné a une fiche.|
+|**Sauvegarde** copie **réparateur**|1 … \* / 0 …\*|Une sauvegarde existe obligatoirement en un exemplaire mais peut exister en plusieurs, et il copie les données de Réparateur qui peut ne pas exister|
+|**Sauvegarde** copie **Visiteur**|1 … \* / 0 …\*|Une sauvegarde existe obligatoirement en un exemplaire mais peut exister en plusieurs, et il copie les données de Visiteur qui peut ne pas exister|
+|**Sauvegarde** copie **RapportCommune**|1 … \* / 0 …\*|Une sauvegarde existe obligatoirement en un exemplaire mais peut exister en plusieurs, et il copie les données du RapportCommune qui peut ne pas exister|
+|Sauvegarde copie RegistreFiches|1 … \* / 0 …\*|Une sauvegarde existe obligatoirement en un exemplaire mais peut exister en plusieurs, et il copie les données du RegistreFiches qui peut ne pas exister|
+|**RapportCommune** contient **LigneRapport**|1 / 0 … \*|Un rapportCommune se doit d'exister mais peut etre vide et donc contenir aucune ligne de rapport d'où le 0 … \*, mais il peut aussi etre rempli et d'où le \* |
+
+
+
