@@ -46,5 +46,37 @@ Une dépendance (flèche en pointillés) indique qu'une classe utilise une autre
 |**Sauvegarde** copie **réparateur**|Une sauvegarde existe obligatoirement en un exemplaire mais peut exister en plusieurs, et il copie les données de Réparateur qui peut ne pas exister|
 |**Sauvegarde** copie **Visiteur**|Une sauvegarde existe obligatoirement en un exemplaire mais peut exister en plusieurs, et il copie les données de Visiteur qui peut ne pas exister|
 |**Sauvegarde** copie **RapportCommune**|Une sauvegarde existe obligatoirement en un exemplaire mais peut exister en plusieurs, et il copie les données du RapportCommune qui peut ne pas exister|
-|Sauvegarde copie RegistreFiches|Une sauvegarde existe obligatoirement en un exemplaire mais peut exister en plusieurs, et il copie les données du RegistreFiches qui peut ne pas exister|
+|**Sauvegarde** copie **RegistreFiches**|Une sauvegarde existe obligatoirement en un exemplaire mais peut exister en plusieurs, et il copie les données du RegistreFiches qui peut ne pas exister|
 |**RapportCommune** contient **LigneRapport**|Un rapportCommune se doit d'exister mais peut etre vide et donc contenir aucune ligne de rapport d'où le 0 … \*, mais il peut aussi etre rempli et d'où le \*|
+
+## Les énumérations
+
+Deux énumérations sont représentées dans le diagramme : `Etat` et `Resultat`.
+
+### Énumération Etat
+
+L'énumération `Etat` définit les différentes étapes du suivi d'une fiche.
+
+| Valeur | Signification |
+|---|---|
+| `EN_ATTENTE` | L'objet est enregistré, mais sa réparation n'a pas encore commencé. |
+| `EN_COURS` | Un réparateur a commencé la prise en charge de l'objet. |
+| `TERMINE` | L'intervention est terminée. |
+
+L'utilisation d'une énumération garantit que l'état d'une fiche appartient à un ensemble de valeurs prédéfini.
+
+Elle évite également les incohérences liées à l'utilisation de chaînes de caractères libres.
+
+### Énumération Resultat
+
+L'énumération `Resultat` permet de représenter la conclusion de l'intervention.
+
+| Valeur | Signification |
+|---|---|
+| `REPARE` | L'objet a pu être réparé. |
+| `NON_REPARABLE` | L'objet n'a pas pu être réparé. |
+| `A_SUIVRE` | L'intervention nécessite un suivi ultérieur. |
+
+La distinction entre `Etat` et `Resultat` est importante : l'état représente l'avancement de l'intervention, tandis que le résultat représente sa conclusion.
+
+Une fiche peut ainsi être terminée avec différents résultats.
