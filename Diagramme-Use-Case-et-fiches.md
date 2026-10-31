@@ -19,10 +19,10 @@ Fichier source : [use-case.drawio](https://github.com/user-attachments/files/341
 
 | Version | Date | Modification | Usage IA |
 |---|---|---|---|
-| v0.1 | 31/10/2026 | Version initiale F-02 | Relue et corrigée par Claude Opus 5.5 |
+| v1.0 | 31/10/2026 | Version initiale F-02 | Relu et corrigé par Claude Opus 5.5 |
 
 ### Résumé
-Le réparateur consulte la liste des objets de la session en cours et prend en charge l'objet de son choix en inscrivant son nom.
+Le réparateur consulte les objets de la session en cours et prend en charge l'objet de son choix en inscrivant son nom.
 
 ### Acteurs
 - **Acteur principal** : Réparateur
@@ -36,18 +36,16 @@ Aucune
 - **En cas d'échec** : Aucune donnée modifiée.
 
 ### Scénario nominal
-1. Le réparateur ouvre l'écran principal.
-2. Le système affiche les objets de la session en cours, triés par ordre d'arrivée, avec pour chacun le nom du visiteur, le type d'objet, le réparateur et l'état (en attente, en cours, terminé).
-3. Le réparateur sélectionne un objet en attente.
-4. Le réparateur encode son nom.
-5. Le système vérifie que l'objet n'est pas déjà pris en charge, puis inscrit le nom du réparateur sur la fiche.
-6. Le système affiche la liste mise à jour, avec le nom du réparateur et l'état « en cours ».
+1. Le réparateur consulte les objets de la session en cours.
+2. Le système fournit les objets de la session, triés par ordre d'arrivée, avec pour chacun le nom du visiteur, le type d'objet, le réparateur et l'état (en attente, en cours, terminé).
+3. Le réparateur choisit un objet en attente et encode son nom.
+4. Le système vérifie que le nom n'est pas vide et que l'objet n'est pas déjà pris en charge, puis inscrit le nom du réparateur sur la fiche.
 
 ### Scénarios alternatifs
-**2.a. Aucun objet** : si aucune fiche n'a été créée pendant la session, le système affiche un message indiquant que la liste est vide.
-**3.a. Consultation seule** : si l'acteur ne sélectionne aucun objet (par exemple la coordinatrice qui vérifie qui travaille sur quoi), le cas d'utilisation se termine sans modification.
+**2.a. Aucun objet** : si aucune fiche n'a été créée pendant la session, le système indique qu'il n'y a aucun objet.
+**3.a. Consultation seule** : si l'acteur ne choisit aucun objet (par exemple la coordinatrice qui vérifie qui travaille sur quoi), le cas d'utilisation se termine sans modification.
 **4.a. Nom vide** : si aucun nom n'est encodé, la prise en charge est refusée avec un message d'erreur explicatif.
-**5.a. Objet déjà pris en charge** : si un autre réparateur a déjà pris l'objet, la prise en charge est refusée avec un message indiquant son nom.
+**4.b. Objet déjà pris en charge** : si un autre réparateur a déjà pris l'objet, la prise en charge est refusée avec un message indiquant son nom.
 
 ### Traçabilité
 - **Exigences couvertes** : EF-02.1, EF-02.2, EF-02.3
