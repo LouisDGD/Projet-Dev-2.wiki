@@ -15,7 +15,7 @@ Fichier source : [use-case.drawio](https://github.com/user-attachments/files/341
 
 ## Choix Louis
 
-## F-02 : Consultation des données pour les réparateurs
+## F-02 : Consultation des données pour les réparateurs - Valentin Thiel
 
 | Version | Date | Modification | Usage IA |
 |---|---|---|---|
@@ -43,8 +43,11 @@ Aucune
 
 ### Scénarios alternatifs
 **2.a. Aucun objet** : si aucune fiche n'a été créée pendant la session, le système indique qu'il n'y a aucun objet.
+
 **3.a. Consultation seule** : si l'acteur ne choisit aucun objet (par exemple la coordinatrice qui vérifie qui travaille sur quoi), le cas d'utilisation se termine sans modification.
+
 **4.a. Nom vide** : si aucun nom n'est encodé, la prise en charge est refusée avec un message d'erreur explicatif.
+
 **4.b. Objet déjà pris en charge** : si un autre réparateur a déjà pris l'objet, la prise en charge est refusée avec un message indiquant son nom.
 
 ### Traçabilité
