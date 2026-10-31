@@ -62,8 +62,6 @@ Le système affiche la fiche de l'objet.
 
 Le réparateur appuie sur le diagnostic et entre un texte décrivant son diagnostic (D-02).
 
-Le système demande le diagnostic au réparateur.
-
 Le système enregistre et recharge la fiche avec les changements affichés.
 
 Le réparateur appuie sur le résultat et choisit une des 3 formes possibles (RM-02).
