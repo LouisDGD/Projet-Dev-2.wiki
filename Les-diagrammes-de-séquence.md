@@ -50,7 +50,7 @@ sequenceDiagram
 
 Le diagramme ci-dessous décrit le cas d'utilisation F-03. Il vérifie que le diagramme de classes permet de réaliser ce scénario : chaque message correspond  à une méthode ou à une propriété du diagramme de classes.
 
-<img width="593" height="607" alt="diag_seg_F03 drawio" src="https://github.com/user-attachments/assets/f19770ed-aa46-4b17-99a1-8f09beb7d963" />
+<img width="593" height="607" alt="diag_seg_F03 drawio" src="https://github.com/user-attachments/assets/0963efc8-fa7b-408b-a1ee-cabc8b091079" />
 
 ## Scénario nominal : le réparateur modifie la fiche
 Ce diagramme suit le scénario nominal de la fiche F-03 : le réparateur modifie le diagnostic et le résultat de la fiche de réparation de l'objet dont il s'occupe.
