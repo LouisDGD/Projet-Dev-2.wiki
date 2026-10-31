@@ -19,7 +19,7 @@ Fichier source : [use-case.drawio](https://github.com/user-attachments/files/341
 
 | Version | Date | Modification | Usage IA |
 |---|---|---|---|
-| v0.1 | 31/10/2026 | Version initiale F-02 | Proposition de rédaction par Claude Opus 5.5, relue par l'équipe |
+| v0.1 | 31/10/2026 | Version initiale F-02 | Relue et corrigée par Claude Opus 5.5 |
 
 ### Résumé
 Le réparateur consulte la liste des objets de la session en cours et prend en charge l'objet de son choix en inscrivant son nom.
