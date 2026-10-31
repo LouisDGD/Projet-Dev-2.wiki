@@ -48,8 +48,10 @@ sequenceDiagram
 # Diagramme de séquence — F-03 « Compléter une fiche (diagnostic et résultat) »
 *Aucune IA n'a été utilisée pour la création de ce diagramme ou la rédaction du texte.*
 
-Le diagramme ci-dessous décrit le cas d'utilisation F-03. Il vérifie que le diagramme de classes permet de réaliser ce scénario : chaque message correspond à une méthode ou à une propriété du diagramme de classes.
+Le diagramme ci-dessous décrit le cas d'utilisation F-03. Il vérifie que le diagramme de classes permet de réaliser ce scénario : chaque message correspond
 
+<img width="593" height="607" alt="diag_seg_F03 drawio" src="https://github.com/user-attachments/assets/f19770ed-aa46-4b17-99a1-8f09beb7d963" />
+ à une méthode ou à une propriété du diagramme de classes.
 
 ## Scénario nominal : le réparateur modifie la fiche
 Ce diagramme suit le scénario nominal de la fiche F-03 : le réparateur modifie le diagnostic et le résultat de la fiche de réparation de l'objet dont il s'occupe.
