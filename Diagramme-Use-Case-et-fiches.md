@@ -53,7 +53,7 @@ L'énumération Résultat comprend les différents résultats possible. (répar�
 1. Le réparateur sélectionne la fiche de l'objet dont il s'occupe (F-02).
 2. Le réparateur appuie sur le diagnostic et entre un texte décrivant son diagnostic (D-02).
 3. Le système recharge la fiche avec les changements affichés. 
-4. Le réparateur appuie sur le résultat et choisit une des 3 formes possibles (RM-02). Le résultat est enregistré (D-02).
+4. Le réparateur appuie sur le résultat et choisit une des 3 formes possibles (RM-02). Le résultat est enregistré (D-02). L'état de l'objet dans la fiche (D-02) passe de "en cours" à "terminé".
 5. Le système recharge la fiche avec les changements affichés. 
 
 ### Scénarios alternatifs
