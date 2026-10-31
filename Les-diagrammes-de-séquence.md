@@ -57,12 +57,19 @@ Ce diagramme suit le scénario nominal de la fiche F-03 : le réparateur modifie
 ## Déroulement
 
 Le réparateur sélectionne la fiche de l'objet dont il s'occupe (F-02).
+
 Le système affiche la fiche de l'objet.
+
 Le réparateur appuie sur le diagnostic et entre un texte décrivant son diagnostic (D-02).
-Le système demande le diagnostic au réparateur
+
+Le système demande le diagnostic au réparateur.
+
 Le système enregistre et recharge la fiche avec les changements affichés.
+
 Le réparateur appuie sur le résultat et choisit une des 3 formes possibles (RM-02).
+
 Le résultat est enregistré (D-02). L'état de l'objet dans la fiche (D-02) passe de "en cours" à "terminé".
+
 Le système recharge la fiche avec les changements affichés.
 
 ## Choix de conception illustrés
