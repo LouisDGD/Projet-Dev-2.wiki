@@ -9,7 +9,7 @@ v0.1 | 29/10/2026 | Version initiale | Aucun
 Fichier source : [use-case.drawio](https://github.com/user-attachments/files/34146550/use-case.drawio)
 
 # Fiches Use Case
-* Choix Louis
+* F-01 : Enregistrer les informations d'un objet à l'accueil - Louis Degand
 * F-02 : Consultation des données pour les réparateurs
 * F-03 : Compléter une fiche (diagnostic et résultat) Loïc Martin
 
