@@ -10,7 +10,7 @@ Fichier source : [use-case.drawio](https://github.com/user-attachments/files/341
 
 # Fiches Use Case
 * Choix Louis
-* Choix Valentin
+* F-02 : Consultation des données pour les réparateurs
 * F-03 : Compléter une fiche (diagnostic et résultat) Loïc Martin
 
 ## Choix Louis
