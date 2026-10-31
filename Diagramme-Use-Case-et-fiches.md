@@ -13,7 +13,59 @@ Fichier source : [use-case.drawio](https://github.com/user-attachments/files/341
 * F-02 : Consultation des données pour les réparateurs
 * F-03 : Compléter une fiche (diagnostic et résultat) Loïc Martin
 
-## Choix Louis
+## F-01 : Enregistrer les informations d'un objet à l'accueil - Louis Degand
+
+| Version | Date | Modification | Usage IA |
+|---|---|---|---|
+| v1.0 | 31/10/2026 | Version initiale F-01 | Relue et aide a la mise en format markdown par l'ia claude opus 5.5 en effort moyen |
+
+### Résumé
+Le bénévole de l'accueil enregistre l'objet qu'un visiteur apporte. Le système crée la fiche de réparation et la place en fin de file d'attente, pour qu'un réparateur puisse la prendre en charge.
+
+### Acteurs
+- **Acteur principal** : Bénévole de l'accueil
+- **Acteurs secondaires** : Aucun
+
+### Préconditions
+- La liste des types d'objets est disponible dans le système (D-03).
+
+### Postconditions
+- **En cas de succès** : Une nouvelle fiche est enregistrée avec un numéro unique, l'état « en attente » et aucun réparateur. Elle est placée en fin de file d'attente. La date de dernière visite du visiteur est mise à jour.
+- **En cas d'échec** : Aucune donnée modifiée.
+
+### Scénario nominal
+1. Le bénévole encode le nom et le prénom du visiteur.
+2. Le système vérifie si le visiteur est déjà connu, puis l'indique au bénévole.
+3. Le système affiche la liste des types d'objets.
+4. Le bénévole choisit le type de l'objet dans la liste.
+5. Le bénévole encode la description de la panne et, s'il la connaît, la marque de l'objet.
+6. Le système affiche un récapitulatif de la fiche et demande confirmation.
+7. Le bénévole confirme.
+8. Le système vérifie que les champs obligatoires sont remplis, attribue un numéro à la fiche, l'enregistre avec l'état « en attente » et la place en fin de file d'attente.
+9. Le système affiche le numéro de la fiche créée.
+
+### Scénarios alternatifs
+**2.a. Nouveau visiteur** : si aucun visiteur ne porte ce nom et ce prénom, le système crée un nouveau visiteur. Il n'est enregistré qu'à la confirmation de la fiche (étape 8).
+
+**4.a. Choix invalide** : si le bénévole entre un numéro qui ne correspond à aucun type, le système affiche un message d'erreur et redemande le choix.
+
+**5.a. Marque inconnue** : si le bénévole laisse la marque vide, la fiche est enregistrée sans marque.
+
+**5.b. Coordonnées du visiteur** : si le visiteur accepte d'être recontacté, le bénévole encode son téléphone et/ou son e-mail. Ce cas relève de F-07 et n'est pas couvert par le MVP.
+
+**7.a. Annulation** : si le bénévole ne confirme pas, le cas d'utilisation se termine sans enregistrer de fiche ni de visiteur.
+
+**8.a. Champ obligatoire vide** : si le nom, le prénom ou la description est vide, l'enregistrement est refusé avec un message d'erreur explicatif, et le système redemande le champ manquant.
+
+### Scénarios d'erreur
+**8.b. Échec de l'enregistrement** : si les données ne peuvent pas être écrites (par exemple une fermeture brutale), aucune fiche existante n'est perdue ou abîmée (ENF-06). Le bénévole est informé que la fiche n'a pas été enregistrée.
+
+### Traçabilité
+- **Exigences couvertes** : EF-01.1, EF-01.2, EF-01.3
+- **Règles métier concernées** : RM-05 (coordonnées seulement avec accord, voir 5.b)
+- **Données impliquées** : D-01 (lecture / création / modification de la dernière visite), D-02 (création), D-03 (lecture)
+- **Exigences non fonctionnelles concernées** : ENF-03 (utilisable sans aide par un bénévole), ENF-06 (aucune perte de données)
+- **Questions ouvertes liées** : deux visiteurs avec le même nom et le même prénom sont considérés comme une seule personne (à confirmer avec Mme Moreau)
 
 ## F-02 : Consultation des données pour les réparateurs - Valentin Thiel
 
