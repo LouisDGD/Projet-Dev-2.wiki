@@ -44,3 +44,27 @@ sequenceDiagram
     R-->>I: Fiche enregistrée
     I-->>B: Confirme et affiche la fiche en fin de file
 ```
+
+# Diagramme de séquence — F-03 « Compléter une fiche (diagnostic et résultat) »
+*Aucune IA n'a été utilisée pour la création de ce diagramme ou la rédaction du texte.*
+
+Le diagramme ci-dessous décrit le cas d'utilisation F-03. Il vérifie que le diagramme de classes permet de réaliser ce scénario : chaque message correspond à une méthode ou à une propriété du diagramme de classes.
+
+
+## Scénario nominal : le réparateur modifie la fiche
+Ce diagramme suit le scénario nominal de la fiche F-03 : le réparateur modifie le diagnostic et le résultat de la fiche de réparation de l'objet dont il s'occupe.
+
+## Déroulement
+
+Le réparateur sélectionne la fiche de l'objet dont il s'occupe (F-02).
+Le système affiche la fiche de l'objet.
+Le réparateur appuie sur le diagnostic et entre un texte décrivant son diagnostic (D-02).
+Le système demande le diagnostic au réparateur
+Le système enregistre et recharge la fiche avec les changements affichés.
+Le réparateur appuie sur le résultat et choisit une des 3 formes possibles (RM-02).
+Le résultat est enregistré (D-02). L'état de l'objet dans la fiche (D-02) passe de "en cours" à "terminé".
+Le système recharge la fiche avec les changements affichés.
+
+## Choix de conception illustrés
+
+**TODO**
