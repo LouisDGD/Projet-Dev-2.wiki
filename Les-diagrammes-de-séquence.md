@@ -45,7 +45,7 @@ sequenceDiagram
     I-->>B: Confirme et affiche la fiche en fin de file
 ```
 
-# Diagramme de séquence — F-03 « Compléter une fiche (diagnostic et résultat) »
+# Diagramme de séquence : F-03 « Compléter une fiche (diagnostic et résultat) »
 *Aucune IA n'a été utilisée pour la création de ce diagramme ou la rédaction du texte.*
 
 Le diagramme ci-dessous décrit le cas d'utilisation F-03. Il vérifie que le diagramme de classes permet de réaliser ce scénario : chaque message correspond  à une méthode ou à une propriété du diagramme de classes.
