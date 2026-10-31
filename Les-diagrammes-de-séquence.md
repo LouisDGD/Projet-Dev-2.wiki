@@ -73,4 +73,12 @@ Le système recharge la fiche avec les changements affichés.
 
 ## Choix de conception illustrés
 
-**TODO**
+*Le registre retrouve les fiches. Le réparateur utilise la fiche pour la modifier. Le registre permet de retrouver la fiche parmi toutes celles de la session.
+
+*La validation du diagnostic est portée par la méthode dans la fiche. C’est Fiche.modifier_diagnostic() qui refuse un texte vide ou composé uniquement d’espaces et renvoie le motif du refus.
+
+*Le passage à l’état « terminé » est un effet de modifier_resultat(). Enregistrer le résultat fait passer l’état à « terminé » dans le même appel : il est impossible d’avoir une fiche avec un résultat mais un état resté « en cours » (D-02).
+
+*Le résultat est choisi dans une liste fermée. Le système propose les trois valeurs de Resultat (réparé, non réparable, à suivre, RM-02), sans saisie libre. modifier_resultat() vérifie en plus le type reçu avant d’enregistrer.
+
+*Le diagnostic et le résultat sont deux étapes indépendantes. Le réparateur appuie sur chaque champ séparément (EF-03.1 et EF-03.2), et l’enregistrement de l’un n’est pas conditionné à l’autre : le diagramme montre l’ordre habituel pensé mais non imposé.
