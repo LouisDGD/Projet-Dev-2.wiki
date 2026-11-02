@@ -1,3 +1,4 @@
+# F-01 — Enregistrer les informations d'un objet à l'accueil - Louis DEGAND
 ```mermaid
 sequenceDiagram
     autonumber
@@ -44,7 +45,7 @@ sequenceDiagram
     R-->>I: Fiche enregistrée
     I-->>B: Confirme et affiche la fiche en fin de file
 ```
-# Diagramme de séquence : F-02 « Consultation des données pour les réparateurs »
+# Diagramme de séquence : F-02 « Consultation des données pour les réparateurs » - Valentin THIEL
 
 *L’IA Claude Opus 5.5 a été utilisée uniquement pour relire ce texte et ce diagramme et vérifier leur cohérence avec la fiche use case et le cahier des charges*
 
@@ -82,7 +83,7 @@ Le réparateur choisit une fiche, il encode son nom et la prend en charge.
 * Il n'y a pas d'attribution automatique, seul un réparateur peut encoder son nom sur une fiche en passant par la fonctionnalité.
 
 
-# Diagramme de séquence : F-03 « Compléter une fiche (diagnostic et résultat) »
+# Diagramme de séquence : F-03 « Compléter une fiche (diagnostic et résultat) » - Loïc MARTIN
 *Aucune IA n'a été utilisée pour la création de ce diagramme ou la rédaction du texte.*
 
 Le diagramme ci-dessous décrit le cas d'utilisation F-03. Il vérifie que le diagramme de classes permet de réaliser ce scénario : chaque message correspond  à une méthode ou à une propriété du diagramme de classes.
