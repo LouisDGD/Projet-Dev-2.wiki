@@ -46,9 +46,40 @@ sequenceDiagram
 ```
 # Diagramme de séquence : F-02 « Consultation des données pour les réparateurs »
 
+*L’IA Claude Opus 5.5 a été utilisée uniquement pour relire ce texte et ce diagramme et vérifier leur cohérence avec la fiche use case et le cahier des charges*
+
 Le diagramme ci-dessous décrit le cas d'utilisation F-02. Il vérifie que le diagramme de classes permet de réaliser ce scénario : chaque message correspond  à une méthode ou à une propriété du diagramme de classes.
 
 <img width="1143" height="815" alt="sequence-F02 drawio" src="https://github.com/user-attachments/assets/70458ee1-75b8-4608-ad61-ae9f810d46fd" />
+
+## Scénario nominal : le réparateur consulte les fiches du registre et sélectionne celle qu'il prend en charge
+Ce diagramme suit le scénario nominal de la fiche F-03 : le réparateur modifie le diagnostic et le résultat de la fiche de réparation de l'objet dont il s'occupe.
+
+## Déroulement
+
+Le réparateur consulte la file d'attente.
+
+Le système affiche la liste des fiches triées par ordre chronologique.
+
+Le réparateur choisit une fiche, il encode son nom et la prend en charge.
+
+## Les cas possibles (bloc alt)
+
+| Condition | Résultat |
+|---|---|
+| Nom non vide et fiche en attente | Le réparateur est inscrit sur la fiche, dont l'état passe à « en cours ». La fiche mise à jour est renvoyée.|
+| Nom vide | Refus, avec un message indiquant que le nom est obligatoire. Aucune donnée n'est modifiée. |
+| Fiche plus en attente | Refus, avec le nom du réparateur déjà inscrit. Aucune donnée n'est modifiée. |
+
+## Choix de conception illustrés
+
+* Le réparateur passe toujours par le registre pour obtenir les fiches.
+
+* La vérification se fait directement au niveau de sa fiche en vérifiant son état.
+
+* Les erreurs sont interceptées et renvoient chacune un message unique la décrivant.
+
+* Il n'y a pas d'attribution automatique, seul un réparateur peut encoder son nom sur une fiche en passant par la fonctionnalité.
 
 
 # Diagramme de séquence : F-03 « Compléter une fiche (diagnostic et résultat) »
