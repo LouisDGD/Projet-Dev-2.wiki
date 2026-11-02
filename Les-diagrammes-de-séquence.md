@@ -44,6 +44,12 @@ sequenceDiagram
     R-->>I: Fiche enregistrée
     I-->>B: Confirme et affiche la fiche en fin de file
 ```
+# Diagramme de séquence : F-02 « Consultation des données pour les réparateurs »
+
+Le diagramme ci-dessous décrit le cas d'utilisation F-02. Il vérifie que le diagramme de classes permet de réaliser ce scénario : chaque message correspond  à une méthode ou à une propriété du diagramme de classes.
+
+<img width="1143" height="815" alt="sequence-F02 drawio" src="https://github.com/user-attachments/assets/70458ee1-75b8-4608-ad61-ae9f810d46fd" />
+
 
 # Diagramme de séquence : F-03 « Compléter une fiche (diagnostic et résultat) »
 *Aucune IA n'a été utilisée pour la création de ce diagramme ou la rédaction du texte.*
