@@ -31,7 +31,8 @@ def prochain_id(self) -> int(id):
 ---
 ### Pointeur vers le code
 
-https://github.com/LouisDGD/Projet-Dev-2/blob/4ff928e4e99038c482e0789ac3968c93cbf25d2e/project/domaine/registre.py#L19
+ https://github.com/LouisDGD/Projet-Dev-2/blob/4ff928e4e99038c482e0789ac3968c93cbf25d2e/project/domaine/registre.py#L19
+
 ---
 ### Tableau valeurs entrée/sortie
 |État initial|Fichier avant appel|Valeur de retour|Effet de la méthode|Fichier après|
@@ -49,18 +50,29 @@ https://github.com/LouisDGD/Projet-Dev-2/blob/4ff928e4e99038c482e0789ac3968c93cb
 ---
 ## Méthode 3
 ### Signature
+
+    def trouver_visiteur(self, nom, prenom) -> Visiteur:
 ---
 ### Pointeur vers le code
+
+https://github.com/LouisDGD/Projet-Dev-2/blob/885e213baca5a9fe360c88cd6c963be7a581eedc/project/domaine/registre.py#L28
+
 ---
 ### Tableau valeurs entrée/sortie
 |État initial|Fichier avant appel|Valeur de retour|Effet de la méthode|Fichier après|
 |:---|:---|---:|:---|:---|
-|    |    |    |    |    |
-|    |    |    |    |    |
-|    |    |    |    |    |
-|    |    |    |    |    |
+|  Registre vide (exemple, on cherche "Degand" et "Martin" |  []  |  None  |  Aucun  |  []  |
+|  Visiteur existe, on renvoie sa fiche ("Degand,"Martin") |  [F1,F2]  | V1   | Aucun   |  [F1,F2]  |
+| Mauvaises majuscules ("DEGAnD", "MaRTin")   |  [F1,F2]   |  V1  | Aucun   |  [F1,F2]  |
+|  Bon nom mais mauvais prénom  | "Degand","Martine")  | [F1?F2]   |  None  | Aucun  | [F1,F2] |
 ---
 ### Spécification PRE/POST
+
+
+        PRE : aucune.
+        POST : renvoie la premiere fiche dont le nom et le prénom correspondent , renvoie none si une des deux données ne correspond pas
+
+
 ---
 # Thiel Valentin
 ## Méthode 1
