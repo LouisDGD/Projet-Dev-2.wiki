@@ -64,7 +64,7 @@ https://github.com/LouisDGD/Projet-Dev-2/blob/885e213baca5a9fe360c88cd6c963be7a5
 |  Registre vide (exemple, on cherche "Degand" et "Martin" |  []  |  None  |  Aucun  |  []  |
 |  Visiteur existe, on renvoie sa fiche ("Degand,"Martin") |  [F1,F2]  | V1   | Aucun   |  [F1,F2]  |
 | Mauvaises majuscules ("DEGAnD", "MaRTin")   |  [F1,F2]   |  V1  | Aucun   |  [F1,F2]  |
-|  Bon nom mais mauvais prénom  | "Degand","Martine")  | [F1?F2]   |  None  | Aucun  | [F1,F2] |
+|  Bon nom mais mauvais prénom ("Degand","Martine") | [F1?F2]  |  None  |  Aucun  |   [F1,F2] | 
 ---
 ### Spécification PRE/POST
 
