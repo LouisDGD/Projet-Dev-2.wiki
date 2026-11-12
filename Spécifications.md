@@ -26,18 +26,24 @@ https://github.com/LouisDGD/Projet-Dev-2/blob/e9ece80324481db32e85cbbe15b064d689
 ---
 ## Méthode 2
 ### Signature
+def prochain_id(self) -> int(id):
 ---
 ### Pointeur vers le code
+a rajouter
 ---
 ### Tableau valeurs entrée/sortie
 |État initial|Fichier avant appel|Valeur de retour|Effet de la méthode|Fichier après|
 |:---|:---|---:|:---|:---|
-|    |    |    |    |    |
-|    |    |    |    |    |
-|    |    |    |    |    |
-|    |    |    |    |    |
+|  Registre vide  | []   |  1  | Aucun   | []   |
+| Registre avec 1 fiche   |  [F(id=1)]   | 2   |  Aucun  |  [F(id=1)]   |
+|  Registre avec plusieurs fiches  | [F(id=1), F(id=83)]    | 84   | Aucun   | [F(id=1), F(id=83)]      |
+|  Ids dans le désordre  |  [F(id=1), F(id=83), F(id=5)]      |  84  |  Aucun   |  [F(id=1), F(id=83), F(id=5)]  |
 ---
 ### Spécification PRE/POST
+
+        PRE : aucune.
+        POST : L'id est renvoyé
+
 ---
 ## Méthode 3
 ### Signature
