@@ -13,8 +13,8 @@ https://github.com/LouisDGD/Projet-Dev-2/blob/e9ece80324481db32e85cbbe15b064d689
 ### Tableau valeurs entrée/sortie
 |État initial|Fichier avant appel|Valeur de retour|Effet de la méthode|Fichier après|
 |:---|:---|---:|:---|:---|
-|    |    |    |    |    |
-|    |    |    |    |    |
+|  Registre vide  |  []  |  None  |   La fiche F1 est ajoutée |  [F1]  |
+|  Registre avec une fiche  |  [F1]  | None   |  F2 est ajoutée a la fin de la file  |  [F1,F2]   |
 |    |    |    |    |    |
 |    |    |    |    |    |
 ---
