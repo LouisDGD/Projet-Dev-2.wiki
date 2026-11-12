@@ -28,6 +28,7 @@ https://github.com/LouisDGD/Projet-Dev-2/blob/e9ece80324481db32e85cbbe15b064d689
 ### Signature
 
 def prochain_id(self) -> int(id):
+
 ---
 ### Pointeur vers le code
 
@@ -51,7 +52,8 @@ def prochain_id(self) -> int(id):
 ## Méthode 3
 ### Signature
 
-    def trouver_visiteur(self, nom, prenom) -> Visiteur:
+def trouver_visiteur(self, nom, prenom) -> Visiteur:
+
 ---
 ### Pointeur vers le code
 
