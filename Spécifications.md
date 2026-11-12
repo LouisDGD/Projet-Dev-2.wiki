@@ -1,4 +1,7 @@
 # Degand Louis
+
+Aucun outil d'intelligence artificielle n'a été utilisé, ni pour la création, ni pour la correction ni pour la pertinence.
+
 ## Méthode 1
 ### Signature
 
