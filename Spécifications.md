@@ -19,9 +19,10 @@ https://github.com/LouisDGD/Projet-Dev-2/blob/e9ece80324481db32e85cbbe15b064d689
 |    |    |    |    |    |
 ---
 ### Spécification PRE/POST
-Ajoute l'élement a la file d'attente
-                PRE : aucune.
-                POST : L'élément est ajouté a la file d'attente file_attente[].
+
+        PRE : aucune.
+        POST : L'élément est ajouté a la file d'attente file_attente[].
+
 ---
 ## Méthode 2
 ### Signature
