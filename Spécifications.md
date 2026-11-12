@@ -91,48 +91,110 @@
 ### Spécification PRE/POST
 ---
 # Martin Loïc
-## Méthode 1
+
+## Méthode 1 : modifier_diagnostic
+
 ### Signature
+
+def modifier_diagnostic(self, diagnostic: str) -> None:
+
 ---
+
 ### Pointeur vers le code
+
+
 ---
+
 ### Tableau valeurs entrée/sortie
-|État initial|Fichier avant appel|Valeur de retour|Effet de la méthode|Fichier après|
-|:---|:---|---:|:---|:---|
-|    |    |    |    |    |
-|    |    |    |    |    |
-|    |    |    |    |    |
-|    |    |    |    |    |
+
+|Fiche (diagnostic)|diagnostic|Valeur de retour|diagnostic après|
+|:---|:---|:---|:---|
+|None|"nouveau diag"|None|"nouveau diag"|
+|"diag existant"|"nouveau diag"|None|"nouveau diag"|
+|None|Fiche|TypeError|None|
+|None|""|ValueError|None|
+|"diag existant"|"   "|ValueError|"diag existant"|
+
 ---
+
 ### Spécification PRE/POST
+
+        PRE : aucune.
+        POST : le registre contient un diagnostic qui est un str de taille variable.
+        Les autres attributs sont inchangés.
+        Exceptions :
+             ValueError si le diagnostic est vide
+             TypeError si le diagnostic n'est pas un str
+           Dans ce cas, diagnostic n'est pas changé
+
 ---
-## Méthode 2
+
+## Méthode 2 : modifier_resultat
+
 ### Signature
+
+def modifier_resultat(self, resultat: Resultat) -> None:
+
 ---
+
 ### Pointeur vers le code
+
 ---
+
 ### Tableau valeurs entrée/sortie
-|État initial|Fichier avant appel|Valeur de retour|Effet de la méthode|Fichier après|
-|:---|:---|---:|:---|:---|
-|    |    |    |    |    |
-|    |    |    |    |    |
-|    |    |    |    |    |
-|    |    |    |    |    |
+
+|Fiche (resultat)|Fiche (etat)|resultat|Valeur de retour|resultat après|etat après|
+|:---|:---|:---|:---|:---|:---|
+|None|Etat.EN_COURS|""|TypeError|None|Etat.EN_COURS|
+|None|Etat.EN_ATTENTE|123|TypeError|None|Etat.EN_ATTENTE|
+|Resultat.REPARE|Etat.TERMINE|Resultat.REPARE|ValueError|Resultat.REPARE|Etat.TERMINE|
+|None|Etat.EN_COURS|Resultat.NON_REPARABLE|Rien|Resultat.NON_REPARABLE|Etat.TERMINE|
+|None|Etat.EN_COURS|Resultat.REPARE|Rien|Resultat.REPARE|Etat.TERMINE|
+
 ---
+
 ### Spécification PRE/POST
+
+        PRE : aucune.
+        POST : le registre contient un resultat qui correspond à l'un des membres.
+        L'attribut état devient Etat.TERMINE
+        Les autres attributs sont inchangés.
+        Ne renvoie rien.
+        Exceptions :
+             TypeError si le resultat n'est pas un membre de Resultat
+             ValueError si le resultat est deja Resultat.REPARE
+        Dans ces cas, resultat et état ne sont pas changés
+
 ---
-## Méthode 3
+
+## Méthode 3 : rappel_a_suivre
+
 ### Signature
+
+def rappel_a_suivre(self) -> list[Fiche]:
+
 ---
+
 ### Pointeur vers le code
+
 ---
+
 ### Tableau valeurs entrée/sortie
-|État initial|Fichier avant appel|Valeur de retour|Effet de la méthode|Fichier après|
-|:---|:---|---:|:---|:---|
-|    |    |    |    |    |
-|    |    |    |    |    |
-|    |    |    |    |    |
-|    |    |    |    |    |
+
+|État initial (file_attente)|Valeur de retour|État final (file_attente)|
+|:---|:---|:---|
+|[]|[]|[]|
+|[Fiche1(Resultat.REPARE), Fiche2(Resultat.NON_REPARABLE)]|[]|[Fiche1(Resultat.REPARE), Fiche2(Resultat.NON_REPARABLE)]|
+|[Fiche1(Resultat.REPARE), Fiche2(Resultat.NON_REPARABLE), Fiche3(Resultat.A_SUIVRE)]|[Fiche3(Resultat.A_SUIVRE)]|[Fiche1(Resultat.REPARE), Fiche2(Resultat.NON_REPARABLE), Fiche3(Resultat.A_SUIVRE)]|
+|[Fiche1(Resultat.A_SUIVRE, date_arrivee = 2026-11-14 14:30:00), Fiche2(Resultat.A_SUIVRE, date_arrivee = 2026-11-14 14:35:00), Fiche3(Resultat.A_SUIVRE, date_arrivee = 2022-11-14 14:30:00)]|[Fiche3(Resultat.A_SUIVRE, date_arrivee = 2022-11-14 14:30:00), Fiche1(Resultat.A_SUIVRE, date_arrivee = 2026-11-14 14:30:00), Fiche2(Resultat.A_SUIVRE, date_arrivee = 2026-11-14 14:35:00)]|[Fiche1(Resultat.A_SUIVRE, date_arrivee = 2026-11-14 14:30:00), Fiche2(Resultat.A_SUIVRE, date_arrivee = 2026-11-14 14:35:00), Fiche3(Resultat.A_SUIVRE, date_arrivee = 2022-11-14 14:30:00)]|
+
 ---
+
 ### Spécification PRE/POST
+
+        PRE : aucune.
+        POST : renvoie une liste de fiches trié par odre chronologique qui ont l'attribut résultat Resultat.A_SUIVRE
+        Renvoie une liste vide si aucune fiche ne correspond.
+        Ne modifie rien
+
 ---
