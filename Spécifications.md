@@ -1,8 +1,14 @@
 # Degand Louis
 ## Méthode 1
 ### Signature
+
+def ajout_file_attente(self, fiche: Fiche) -> None:
+
 ---
 ### Pointeur vers le code
+
+https://github.com/LouisDGD/Projet-Dev-2/blob/e9ece80324481db32e85cbbe15b064d689c7fd06/project/domaine/registre.py#L11
+
 ---
 ### Tableau valeurs entrée/sortie
 |État initial|Fichier avant appel|Valeur de retour|Effet de la méthode|Fichier après|
