@@ -92,6 +92,8 @@
 ---
 # Martin Loïc
 
+Aucune IA n'a été utilisée. Ni pour la création, ni pour la vérification.
+
 ## Méthode 1 : modifier_diagnostic
 
 ### Signature
@@ -121,7 +123,7 @@ lien vers [modifier_diagnostic](https://github.com/LouisDGD/Projet-Dev-2/blob/e9
 ### Spécification PRE/POST
 
         PRE : aucune.
-        POST : le registre contient un diagnostic qui est un str de taille variable.
+        POST : la fiche contient un diagnostic qui est un str de taille variable.
         Les autres attributs sont inchangés.
         Exceptions :
              ValueError si le diagnostic est vide
@@ -151,15 +153,15 @@ lien vers [modifier_resultat](https://github.com/LouisDGD/Projet-Dev-2/blob/e9ec
 |None|Etat.EN_COURS|""|TypeError|None|Etat.EN_COURS|
 |None|Etat.EN_ATTENTE|123|TypeError|None|Etat.EN_ATTENTE|
 |Resultat.REPARE|Etat.TERMINE|Resultat.REPARE|ValueError|Resultat.REPARE|Etat.TERMINE|
-|None|Etat.EN_COURS|Resultat.NON_REPARABLE|Rien|Resultat.NON_REPARABLE|Etat.TERMINE|
-|None|Etat.EN_COURS|Resultat.REPARE|Rien|Resultat.REPARE|Etat.TERMINE|
+|None|Etat.EN_COURS|Resultat.NON_REPARABLE|None|Resultat.NON_REPARABLE|Etat.TERMINE|
+|None|Etat.EN_COURS|Resultat.REPARE|None|Resultat.REPARE|Etat.TERMINE|
 
 ---
 
 ### Spécification PRE/POST
 
         PRE : aucune.
-        POST : le registre contient un resultat qui correspond à l'un des membres.
+        POST : la fiche contient un resultat qui correspond à l'un des membres.
         L'attribut état devient Etat.TERMINE
         Les autres attributs sont inchangés.
         Ne renvoie rien.
@@ -198,7 +200,7 @@ lien vers [rappel_a_suivre](https://github.com/LouisDGD/Projet-Dev-2/blob/e9ece8
 ### Spécification PRE/POST
 
         PRE : aucune.
-        POST : renvoie une liste de fiches trié par odre chronologique qui ont l'attribut résultat Resultat.A_SUIVRE
+        POST : renvoie une liste de fiches trié par ordre chronologique qui ont l'attribut résultat Resultat.A_SUIVRE
         Renvoie une liste vide si aucune fiche ne correspond.
         Ne modifie rien
 
