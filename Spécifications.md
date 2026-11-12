@@ -102,6 +102,7 @@ def modifier_diagnostic(self, diagnostic: str) -> None:
 
 ### Pointeur vers le code
 
+lien vers [modifier_diagnostic](https://github.com/LouisDGD/Projet-Dev-2/blob/e9ece80324481db32e85cbbe15b064d689c7fd06/project/domaine/fiche.py#L22-L38)
 
 ---
 
@@ -138,6 +139,8 @@ def modifier_resultat(self, resultat: Resultat) -> None:
 ---
 
 ### Pointeur vers le code
+
+lien vers [modifier_resultat](https://github.com/LouisDGD/Projet-Dev-2/blob/e9ece80324481db32e85cbbe15b064d689c7fd06/project/domaine/fiche.py#L40-L57)
 
 ---
 
@@ -176,6 +179,8 @@ def rappel_a_suivre(self) -> list[Fiche]:
 ---
 
 ### Pointeur vers le code
+
+lien vers [rappel_a_suivre](https://github.com/LouisDGD/Projet-Dev-2/blob/e9ece80324481db32e85cbbe15b064d689c7fd06/project/domaine/registre.py#L33-L44)
 
 ---
 
