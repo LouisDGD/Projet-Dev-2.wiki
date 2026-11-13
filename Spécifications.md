@@ -81,7 +81,8 @@ https://github.com/LouisDGD/Projet-Dev-2/blob/885e213baca5a9fe360c88cd6c963be7a5
 ---
 # Thiel Valentin
 
-L’IA Claude Opus 5.5 a été utilisée pour vérifier la cohérence des spécifications avec le code et l'orthographe.
+L’IA Claude Opus 5.5 en effort moyen a été utilisée pour vérifier la cohérence des spécifications avec le code et l'orthographe.
+[Lien](https://ephec-my.sharepoint.com/:t:/g/personal/he202720_students_ephec_be/IQCZ69-fR4eqQ5pM0SUKEfxJAZveIsP4fwp6vlaMrx0-yYE?e=etpesm) vers le fichier txt contenant INPUT/OUTPUT, version intiale et version finale
 
 ## Méthode 1 : prendre_en_charge
 
