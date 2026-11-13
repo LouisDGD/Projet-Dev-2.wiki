@@ -81,13 +81,13 @@ https://github.com/LouisDGD/Projet-Dev-2/blob/885e213baca5a9fe360c88cd6c963be7a5
 ---
 # Thiel Valentin
 
-L’IA Claude Opus 5.5 a été utilisée pour vérifier la cohérence des spécifications avec le code.
+L’IA Claude Opus 5.5 a été utilisée pour vérifier la cohérence des spécifications avec le code et l'orthographe.
 
 ## Méthode 1 : prendre_en_charge
 
 ### Signature
 
-def  prendre_en_charge(self, reparateur: Reparateur) -> None
+def prendre_en_charge(self, reparateur: Reparateur) -> None
 
 ### Pointeur vers le code
 
@@ -95,7 +95,7 @@ def  prendre_en_charge(self, reparateur: Reparateur) -> None
 
 ### Tableau valeurs entrée/sortie
 
-| État intial Fiche(etat, reparateur) | reparateur | Valeur de retour | État final Fiche(etat, reparateur) |
+| État initial Fiche(etat, reparateur) | reparateur | Valeur de retour | État final Fiche(etat, reparateur) |
 |---|---|---|---|
 | Fiche1(Etat.EN_ATTENTE, None) | Reparateur("THIEL", "Valentin", "Grille-pain") | None | Fiche1(Etat.EN_COURS, THIEL) |
 | Fiche1(Etat.EN_ATTENTE, None) | "THIEL" | TypeError | Fiche1(Etat.EN_ATTENTE, None) |
@@ -110,7 +110,7 @@ def  prendre_en_charge(self, reparateur: Reparateur) -> None
 	Exceptions:
 	  - TypeError si reparateur n'est pas un Reparateur
 	  - ValueError si le nom du réparateur est vide
-	  - ValueError si l'etat de la fiche n'est pas Etat.EN_ATTENTE
+	  - ValueError si l'état de la fiche n'est pas Etat.EN_ATTENTE
 	  Dans ce cas, la fiche n'est pas changée.
 
 ---
@@ -119,7 +119,7 @@ def  prendre_en_charge(self, reparateur: Reparateur) -> None
 
 ### Signature
 
-def  fiches_par_ordre_arrivee(self) -> list[Fiche]
+def fiches_par_ordre_arrivee(self) -> list[Fiche]
 
 ### Pointeur vers le code
 
@@ -127,7 +127,7 @@ def  fiches_par_ordre_arrivee(self) -> list[Fiche]
 
 ### Tableau valeurs entrée/sortie
 
-| file_attente | Valeur de retour | file_attente après |
+| État initial file_attente | Valeur de retour | État final file_attente |
 |---|---|---|
 | [] | [] | [] |
 | [Fiche1(datetime(2026, 11, 14, 14, 30))] | [Fiche1] | [Fiche1] |
@@ -138,6 +138,7 @@ def  fiches_par_ordre_arrivee(self) -> list[Fiche]
 	PRE: chaque fiche de file_attente a une date_arrivee de type datetime.
 	POST: renvoie une nouvelle liste contenant toutes les fiches de file_attente,
 	triées par date_arrivee croissante.
+        file_attente n’est pas modifiée.
 	Exceptions: aucune.
 
 ---
@@ -146,7 +147,7 @@ def  fiches_par_ordre_arrivee(self) -> list[Fiche]
 
 ### Signature
 
-def  trouver_fiche(self, nom_visiteur: str, prenom_visiteur: str) -> list[Fiche]
+def trouver_fiche(self, nom_visiteur: str, prenom_visiteur: str) -> list[Fiche]
 
 ### Pointeur vers le code
 
@@ -154,11 +155,11 @@ def  trouver_fiche(self, nom_visiteur: str, prenom_visiteur: str) -> list[Fiche]
 
 ### Tableau valeurs entrée/sortie
 
-| État intial file_attente | nom_visiteur | prenom_visiteur | Valeur de retour | État final file_attente |
+| État initial file_attente | nom_visiteur | prenom_visiteur | Valeur de retour | État final file_attente |
 |---|---|---|---|---|
 | [] | "DERICK" | "Maxime" | [] | [] |
 | [Fiche1("DERICK", "Maxime"), Fiche2("DUBRUILLE", "Xavier"), Fiche3("KABASELE", "Greg")] | "DERICK" | "Maxime" | [Fiche1] | [Fiche1, Fiche2, Fiche3] |
-| [Fiche1 ("DERICK", "Maxime"), Fiche2 ("DUBRUILLE", "Xavier"), Fiche3 ("KABASELE", "Greg")] | " derick " | "MAXIME" | [Fiche1] | [Fiche1, Fiche2, Fiche3] |
+| [Fiche1("DERICK", "Maxime"), Fiche2 ("DUBRUILLE", "Xavier"), Fiche3 ("KABASELE", "Greg")] | " derick " | "MAXIME" | [Fiche1] | [Fiche1, Fiche2, Fiche3] |
 | [Fiche1("DERICK", "Maxime"), Fiche2("DUBRUILLE", "Xavier"), Fiche3("KABASELE", "Greg")] | "DERICK" | "Xavier" | [] | [Fiche1, Fiche2, Fiche3] |
 | [Fiche1("DERICK", "Maxime"), Fiche2("DUBRUILLE", "Xavier"), Fiche3("KABASELE", "Greg")] | "THIEL" | "Valentin" | [] | [Fiche1, Fiche2, Fiche3] |
 
