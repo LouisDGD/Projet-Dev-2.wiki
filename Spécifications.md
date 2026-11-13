@@ -80,50 +80,94 @@ https://github.com/LouisDGD/Projet-Dev-2/blob/885e213baca5a9fe360c88cd6c963be7a5
 
 ---
 # Thiel Valentin
-## Méthode 1
+
+L’IA Claude Opus 5.5 a été utilisée pour vérifier la cohérence des spécifications avec le code.
+
+## Méthode 1 : prendre_en_charge
+
 ### Signature
----
+
+def  prendre_en_charge(self, reparateur: Reparateur) -> None
+
 ### Pointeur vers le code
----
+
+[prendre_en_charge](https://github.com/LouisDGD/Projet-Dev-2/blob/bb1af807b61fb16ed33cc59d7962f99673506f8d/project/domaine/fiche.py#L59)
+
 ### Tableau valeurs entrée/sortie
-|État initial|Fichier avant appel|Valeur de retour|Effet de la méthode|Fichier après|
-|:---|:---|---:|:---|:---|
-|    |    |    |    |    |
-|    |    |    |    |    |
-|    |    |    |    |    |
-|    |    |    |    |    |
----
+
+| État intial Fiche(etat, reparateur) | reparateur | Valeur de retour | État final Fiche(etat, reparateur) |
+|---|---|---|---|
+| Fiche1(Etat.EN_ATTENTE, None) | Reparateur("THIEL", "Valentin", "Grille-pain") | None | Fiche1(Etat.EN_COURS, THIEL) |
+| Fiche1(Etat.EN_ATTENTE, None) | "THIEL" | TypeError | Fiche1(Etat.EN_ATTENTE, None) |
+| Fiche1(Etat.EN_ATTENTE, None) | Reparateur("   ", "Valentin", "Grille-pain") | ValueError | Fiche1(Etat.EN_ATTENTE, None) |
+| Fiche2(Etat.EN_COURS, DEGAND) | Reparateur("THIEL", "Valentin", "Grille-pain") | ValueError | Fiche2(Etat.EN_COURS, DEGAND) |
+| Fiche3(Etat.TERMINE, MARTIN) | Reparateur("THIEL", "Valentin", "Grille-pain") | ValueError | Fiche3(Etat.TERMINE, MARTIN) |
+
 ### Spécification PRE/POST
+
+	PRE: aucune.
+	POST: la fiche contient le réparateur reçu et son état est Etat.EN_COURS.
+	Exceptions:
+	  - TypeError si reparateur n'est pas un Reparateur
+	  - ValueError si le nom du réparateur est vide
+	  - ValueError si l'etat de la fiche n'est pas Etat.EN_ATTENTE
+	  Dans ce cas, la fiche n'est pas changée.
+
 ---
-## Méthode 2
+
+## Méthode 2 : fiches_par_ordre_arrivee
+
 ### Signature
----
+
+def  fiches_par_ordre_arrivee(self) -> list[Fiche]
+
 ### Pointeur vers le code
----
+
+[fiches_par_ordre_arrivee](https://github.com/LouisDGD/Projet-Dev-2/blob/bb1af807b61fb16ed33cc59d7962f99673506f8d/project/domaine/registre.py#L41)
+
 ### Tableau valeurs entrée/sortie
-|État initial|Fichier avant appel|Valeur de retour|Effet de la méthode|Fichier après|
-|:---|:---|---:|:---|:---|
-|    |    |    |    |    |
-|    |    |    |    |    |
-|    |    |    |    |    |
-|    |    |    |    |    |
----
+
+| file_attente | Valeur de retour | file_attente après |
+|---|---|---|
+| [] | [] | [] |
+| [Fiche1(datetime(2026, 11, 14, 14, 30))] | [Fiche1] | [Fiche1] |
+| [Fiche1(datetime(2026, 11, 14, 14, 30)), Fiche2(datetime(2026, 11, 14, 14, 5)), Fiche3(datetime(2026, 11, 14, 14, 15))] | [Fiche2, Fiche3, Fiche1] | [Fiche1, Fiche2, Fiche3] |
+
 ### Spécification PRE/POST
+
+	PRE: chaque fiche de file_attente a une date_arrivee de type datetime.
+	POST: renvoie une nouvelle liste contenant toutes les fiches de file_attente,
+	triées par date_arrivee croissante.
+	Exceptions: aucune.
+
 ---
-## Méthode 3
+
+## Méthode 3 : trouver_fiche
+
 ### Signature
----
+
+def  trouver_fiche(self, nom_visiteur: str, prenom_visiteur: str) -> list[Fiche]
+
 ### Pointeur vers le code
----
+
+[trouver_fiche](https://github.com/LouisDGD/Projet-Dev-2/blob/bb1af807b61fb16ed33cc59d7962f99673506f8d/project/domaine/registre.py#L64)
+
 ### Tableau valeurs entrée/sortie
-|État initial|Fichier avant appel|Valeur de retour|Effet de la méthode|Fichier après|
-|:---|:---|---:|:---|:---|
-|    |    |    |    |    |
-|    |    |    |    |    |
-|    |    |    |    |    |
-|    |    |    |    |    |
----
+
+| État intial file_attente | nom_visiteur | prenom_visiteur | Valeur de retour | État final file_attente |
+|---|---|---|---|---|
+| [] | "DERICK" | "Maxime" | [] | [] |
+| [Fiche1("DERICK", "Maxime"), Fiche2("DUBRUILLE", "Xavier"), Fiche3("KABASELE", "Greg")] | "DERICK" | "Maxime" | [Fiche1] | [Fiche1, Fiche2, Fiche3] |
+| [Fiche1 ("DERICK", "Maxime"), Fiche2 ("DUBRUILLE", "Xavier"), Fiche3 ("KABASELE", "Greg")] | " derick " | "MAXIME" | [Fiche1] | [Fiche1, Fiche2, Fiche3] |
+| [Fiche1("DERICK", "Maxime"), Fiche2("DUBRUILLE", "Xavier"), Fiche3("KABASELE", "Greg")] | "DERICK" | "Xavier" | [] | [Fiche1, Fiche2, Fiche3] |
+| [Fiche1("DERICK", "Maxime"), Fiche2("DUBRUILLE", "Xavier"), Fiche3("KABASELE", "Greg")] | "THIEL" | "Valentin" | [] | [Fiche1, Fiche2, Fiche3] |
+
 ### Spécification PRE/POST
+
+	PRE: nom_visiteur et prenom_visiteur sont des str.
+	POST: renvoie une nouvelle liste contenant toutes les fiches dont le visiteur a le nom et le prénom donnés, sans tenir compte des majuscules ni des espaces autour. Les fiches sont triées par date_arrivee croissante. Renvoie une liste vide si aucune fiche ne correspond.
+	file_attente n'est pas modifiée.
+	Exceptions: aucune.
 ---
 # Martin Loïc
 
