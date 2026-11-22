@@ -5,7 +5,7 @@
 | Élément | Valeur |
 |---|---|
 | **Titre** | Cahier des charges – Repair Café |
-| **Auteurs** | Valentin Thiel, Alexandre Borman, Loïc Martin, Louis Degand |
+| **Auteurs** | Valentin Thiel, Loïc Martin, Louis Degand |
 | **Version** | 1.0 du 18/10/2026 – première version |
 | **Validation client** | En attente de validation par Mme Moreau et les bénévoles de l'accueil |
 
@@ -37,7 +37,7 @@ Actuellement, chaque objet a sa propre fiche papier à l'accueil, mais ces fiche
 Au niveau des parties prenantes :
 - Il y a Jacqueline Moreau, la coordinatrice de l'association, et les bénévoles de l'accueil, qui seront les personnes qui valideront le cahier des charges et prononceront la réception en comité.
 - Les testeurs seront les bénévoles de l'accueil, les réparateurs et Mme Moreau, qui seront les utilisateurs clés et participeront aux démos.
-- Les prestataires qui vont réaliser l'application sont Alexandre Borman, Valentin Thiel, Louis Degand et Loïc Martin.
+- Les prestataires qui vont réaliser l'application sont Valentin Thiel, Louis Degand et Loïc Martin.
 
 ### 1.3. Objectifs du projet
 
@@ -187,7 +187,7 @@ Ce tableau reprend la liste de toutes les fonctionnalités, avec les intervenant
 | ID | Fonctionnalité | Acteur(s) | Priorité |
 |---|---|---|---|
 | F-01 | Enregistrer les informations d'un objet à l'accueil | Bénévoles de l'accueil | Indispensable |
-| F-02 | Consultation des données pour les réparateurs | Réparateurs, coordinatrice | Indispensable |
+| F-02 | Prise en charge des données par les réparateurs | Réparateurs, coordinatrice | Indispensable |
 | F-03 | Compléter une fiche (diagnostic et résultat) | Réparateurs | Indispensable |
 | F-04 | Rechercher une fiche | Réparateurs, bénévoles de l'accueil, coordinatrice | Souhaitable |
 | F-05 | Afficher les indicateurs de la session | Coordinatrice | Souhaitable |
@@ -221,14 +221,14 @@ Priorités : **indispensable**, **souhaitable**, **optionnelle** (si le temps le
 
 ---
 
-#### F-02 — Consultation des données pour les réparateurs
+#### F-02 — Prise en charge des données par les réparateurs
 
 | | |
 |---|---|
 | **Auteur** | Louis Degand |
 | **Acteur(s)** | Réparateurs du café, coordinatrice |
 | **Priorité** | Indispensable |
-| **Description** | L'écran principal affiche la liste des objets de la session en cours et indique qui travaille sur quoi. |
+| **Description** | L'écran principal affiche la liste des objets de la session en cours et indique qui travaille sur quoi. Le réparateur peut choisir un objet libre pour le prendre en charge |
 
 **Exigences**
 - **EF-02.1** : L'écran affiche pour chaque objet le nom du visiteur, le type d'objet, le réparateur assigné et l'état (en attente, en cours, terminé).
@@ -272,11 +272,11 @@ Priorités : **indispensable**, **souhaitable**, **optionnelle** (si le temps le
 | **Description** | Les réparateurs, bénévoles de l'accueil ainsi que la coordinatrice peuvent rechercher sans difficulté une fiche liée à un objet. |
 
 **Exigences**
-- **EF-04.1** : La recherche se fait par nom de visiteur.
+- **EF-04.1** : La recherche se fait par nom et prénom de visiteur.
 - **EF-04.2** : Un filtre affiche uniquement les objets « à suivre ».
 
 **Critères d'acceptation**
-- **EF-04.1** : En tapant « Dubois », la fiche du grille-pain de Mme Dubois s'affiche (test proposé par la cliente).
+- **EF-04.1** : En tapant « Dubois Anne », les fiches de Mme Dubois Anne s'affichent (test proposé par la cliente).
 - **EF-04.2** : Seuls les objets avec le statut « à suivre » s'affichent.
 
 ---
@@ -326,14 +326,14 @@ Priorités : **indispensable**, **souhaitable**, **optionnelle** (si le temps le
 | **Auteur** | Louis Degand |
 | **Acteur(s)** | Coordinatrice et bénévoles de l'accueil |
 | **Priorité** | Souhaitable |
-| **Description** | Les coordonnées ne sont enregistrées qu'avec l'accord des visiteurs et sont supprimées automatiquement après un an à partir de leur dernière visite. |
+| **Description** | L'adresse mail et le numéro de téléphone du visiteur ne sont enregistrées qu'avec l'accord des visiteurs et sont supprimées automatiquement après un an à partir de leur dernière visite. |
 
 **Exigences**
-- **EF-07.1** : Les champs de coordonnées sont bloqués tant que le visiteur n'a pas donné son accord et que la case n'est pas cochée.
+- **EF-07.1** : L'email et le numéro de téléphone du visiteur ne sont pas enregistré si le visiteur n'a pas donné son accord.
 - **EF-07.2** : Le système efface automatiquement les données 365 jours après leur dernière visite.
 
 **Critères d'acceptation**
-- **EF-07.1** : Le champ de coordonnées se débloque lors de la validation de l'accord du visiteur.
+- **EF-07.1** : Lors de l'enregistrement du visiteur, s'il ne donne pas son accord pour donner son adresse mail et son numéro de téléphone, ils ne sont pas enregistrées dans le système.
 - **EF-07.2** : Le système a correctement effacé les données après 365 jours après la dernière visite (avec des dates simulées, les coordonnées disparaissent et les fiches restent).
 
 ---
@@ -345,7 +345,7 @@ Priorités : **indispensable**, **souhaitable**, **optionnelle** (si le temps le
 | **Auteur** | Loïc Martin |
 | **Acteur(s)** | Système |
 | **Priorité** | Souhaitable |
-| **Description** | L'application sauvegarde automatiquement les données (fiches et historiques) dans un dossier de l'ordinateur de l'accueil, afin de pouvoir les récupérer en cas de suppression accidentelle ou de fichier corrompu. |
+| **Description** | L'application sauvegarde automatiquement les données (D-01 à D-04) dans un dossier de l'ordinateur de l'accueil, afin de pouvoir les récupérer en cas de suppression accidentelle ou de fichier corrompu. |
 
 **Exigences**
 - **EF-08.1** : L'application crée automatiquement une copie de toutes les données à chaque fermeture.
@@ -361,7 +361,7 @@ Priorités : **indispensable**, **souhaitable**, **optionnelle** (si le temps le
 - **EF-08.2** : Le dossier de sauvegarde contient la sauvegarde créée à la fermeture de l'application.
 - **EF-08.3** : Le dossier de sauvegarde existe sur le dispositif de stockage de l'ordinateur.
 - **EF-08.4** : Lors de la création d'une onzième sauvegarde, la plus ancienne est supprimée pour rester à un maximum de 10 sauvegardes.
-- **EF-08.5** : Un message d'erreur apparaît lorsque la date de la dernière sauvegarde ne correspond pas à la dernière fermeture.
+- **EF-08.5** : Un message d'erreur apparaît lorsque la dernière sauvegarde a eu un problème.
 - **EF-08.6** : Après avoir modifié une fiche, on restaure une sauvegarde et on vérifie que la fiche a retrouvé son état d'avant la modification.
 - **EF-08.7** : Avec une date simulée, la sauvegarde de plus de 365 jours est supprimée.
 
