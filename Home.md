@@ -7,4 +7,4 @@ Lien rapide vers les différentes parties :
 * Le [diagramme de classes](Le-diagramme-de-classes)
 * Les [diagrammes de séquence](Les-diagrammes-de-séquence)
 * Les [spécifications](Sp%C3%A9cifications)
-* La [démo-client] (Démo-Client)
+* La [démo-client](Démo-Client)
