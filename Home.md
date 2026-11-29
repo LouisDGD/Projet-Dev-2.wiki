@@ -8,3 +8,5 @@ Lien rapide vers les différentes parties :
 * Les [diagrammes de séquence](Les-diagrammes-de-séquence)
 * Les [spécifications](Sp%C3%A9cifications)
 * La [démo-client](Démo-Client)
+* Le [compte rendu de la démo-client](Compte-rendu-de-la-démo-client-du-26-11-2026)
+* Le [planning](Planning)
