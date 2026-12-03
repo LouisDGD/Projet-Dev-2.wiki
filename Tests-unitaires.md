@@ -206,38 +206,46 @@ Lien
 
 Aucune IA n'a été utilisée, ni pour la création, ni pour la vérification.
 
-## Méthode 1 : ajout_file_attente
+## Méthode 1 : modifier_diagnostic
 
 ### Signature
 
 ```
-def ajout_file_attente(self, fiche: Fiche) -> None:
+def modifier_diagnostic(self, diagnostic: str) -> None:
 ```
 
 ---
 
 ### Pointeur vers le code
 
-[Lien](https://github.com/LouisDGD/Projet-Dev-2/blob/e9ece80324481db32e85cbbe15b064d689c7fd06/project/domaine/registre.py#LXX)
+[Lien](https://github.com/LouisDGD/Projet-Dev-2/blob/e9ece80324481db32e85cbbe15b064d689c7fd06/project/domaine/fiche.py#XX)
 
 ---
 
 ### Tableau valeurs entrée/sortie
 
-|État initial|Fichier avant appel|Valeur de retour|Effet de la méthode|Fichier après|
-|:---|:---|:---|:---|:---|
-|  Registre vide  |  []  |  None  |   La fiche F1 est ajoutée |  [F1]  |
-|  Registre avec une fiche  |  [F1]  | None   |  F2 est ajoutée a la fin de la file  |  [F1,F2]   |
-|  Registre avec plusieurs fiches  |  [F1,F2]  |  None  |  F3 est ajoutée a la fin, l'ordre des anciennes ne change pas  | [F1,F2,F3]   |
-|  Ajout d'une fiche déja présente  | [F1]   | None   | F1 est ajoutée a nouveau sans aucun tests de controle de doublon   | [F1,F1]   |
+|Diagnostic avant| Argument| Exception attendue| Diagnostic après| Origine de la Valeur | Nom du test |
+|:---|:---|:---|:---|:---|:---|
+|None|"nouveau diag"|Aucune|"nouveau diag"|cas nominal, fiche vide|test_modifier_fiche_vide|
+|"diag existant"|"nouveau diag"|Aucune|"nouveau diag"|cas nominal, remplacement|test_modifier_fiche_remplie|
+|"Diag existant"|"   nouveau diag"|Aucune|"nouveau diag"|test du strip avec du texte|test_modifier_fiche_avec_texte_strip|
+|"Diag existant"|"   "|ValueError|"Diag existant"|test du strip sans texte|test_modifier_fiche_sans_texte_strip|
+|"Diag existant"|54|TypeError|"Diag existant"|type invalide|test_type_invalide|
+|None|""|ValueError|None|valeur limite pour la chaine vide|test_chaine_vide|
+|None|"autres attributs?"|Aucune|"autres attributs?"|Est-ce que les autres attributs changent?|test_non_modification_attributs|
 
 ---
 
 ### Spécification PRE/POST
 
 ```
-        PRE : aucune.
-        POST : L'élément est ajouté a la file d'attente file_attente[].
+    PRE : aucune.
+    POST : la fiche contient un diagnostic qui est un str de taille variable.
+    Les autres attributs sont inchangés.
+    Exceptions :
+         ValueError si le diagnostic est vide
+         TypeError si le diagnostic n'est pas un str
+       Dans ce cas, diagnostic n'est pas changé
 ```
 
 ---
@@ -259,11 +267,13 @@ def rappel_a_suivre(self) -> list[Fiche]:
 
 ### Tableau valeurs entrée/sortie
 
-| État initial / entrée 1 | Entrée / paramètre 2 | Valeur de retour | Effet / état final 1 | État final 2 |
+| État initial | Valeur de retour | État final | Origine de la valeur | Nom du test |
 |:---|:---|:---|:---|:---|
-| | | | | |
-| | | | | |
-| | | | | |
+|[]|[]|[]|cas limite, liste vide|test_liste_vide|
+|[Fiche1(Resultat.REPARE), Fiche2(Resultat.NON_REPARABLE)]|[]|[Fiche1(Resultat.REPARE), Fiche2(Resultat.NON_REPARABLE)]|cas limite, liste sans Resultat.A_SUIVRE|test_liste_sans_a_suivre|
+|[Fiche1(Resultat.REPARE), Fiche2(Resultat.NON_REPARABLE), Fiche3(Resultat.A_SUIVRE)]|[Fiche3(Resultat.A_SUIVRE)]|[Fiche1(Resultat.REPARE), Fiche2(Resultat.NON_REPARABLE), Fiche3(Resultat.A_SUIVRE)]|cas normal, une seule fiche à suivre|test_une_fiche_a_suivre|
+|[Fiche1(Resultat.A_SUIVRE, date_arrivee = 2026-11-14 14:30:00), Fiche2(Resultat.A_SUIVRE, date_arrivee = 2026-11-14 14:35:00), Fiche3(Resultat.A_SUIVRE, date_arrivee = 2022-11-14 14:30:00)]|[Fiche3(Resultat.A_SUIVRE, date_arrivee = 2022-11-14 14:30:00), Fiche1(Resultat.A_SUIVRE, date_arrivee = 2026-11-14 14:30:00), Fiche2(Resultat.A_SUIVRE, date_arrivee = 2026-11-14 14:35:00)]|[Fiche1(Resultat.A_SUIVRE, date_arrivee = 2026-11-14 14:30:00), Fiche2(Resultat.A_SUIVRE, date_arrivee = 2026-11-14 14:35:00), Fiche3(Resultat.A_SUIVRE, date_arrivee = 2022-11-14 14:30:00)]|cas normal, plusieurs fiches triées| 
+|[Fiche1(Resultat.A_SUIVRE)]|[F1]|[Fiche1(Resultat.A_SUIVRE)]|cas limite, un élément unique à suivre|test_fiche_a_suivre_unique|
 
 ---
 
@@ -297,11 +307,19 @@ Renvoie la liste des fiches qui ont le résultat Resultat.A_SUIVRE
 
 ### Tableau valeurs entrée/sortie
 
-| État initial / entrée 1 | Entrée / paramètre 2 | Valeur de retour | Effet / état final 1 | État final 2 |
-|:---|:---|:---|:---|:---|
-| | | | | |
-| | | | | |
-| | | | | |
+| État initial file_attente | nom_visiteur | prenom_visiteur | Valeur de retour | État final file_attente | Origine de la valeur | Nom du test |
+|:---|:---|:---|:---|:---|:---|:---|
+| [] | "Derick" | "Maxime" | [] | [] | file vide | test_file_vide |
+| [Fiche1("Derick", "Maxime"), Fiche2("Dubruille", "Xavier"), Fiche3("Kabasele", "Greg")] | "Derick" | "Maxime" | [Fiche1("Derick", "Maxime")] | [Fiche1("Derick", "Maxime"), Fiche2("Dubruille", "Xavier"), Fiche3("Kabasele", "Greg")] | cas nominal | test_visiteur_trouve |
+| [Fiche1("Derick", "Maxime"), Fiche2("Dubruille", "Xavier"), Fiche3("Kabasele", "Greg")] | "derick" | "MAXIME" | [Fiche1("Derick", "Maxime")] | [Fiche1("Derick", "Maxime"), Fiche2("Dubruille", "Xavier"), Fiche3("Kabasele", "Greg")] | vérification du title, cas normal | test_insensible_casse |
+| [Fiche1("Derick", "Maxime"), Fiche2("Dubruille", "Xavier"), Fiche3("Kabasele", "Greg")] | "   Derick" | "Maxime   " | [Fiche1("Derick", "Maxime")] | [Fiche1("Derick", "Maxime"), Fiche2("Dubruille", "Xavier"), Fiche3("Kabasele", "Greg")] | vérification du strip, cas normal | test_insensible_espace |
+| [Fiche1("Derick", "Maxime"), Fiche2("Dubruille", "Xavier"), Fiche3("Kabasele", "Greg")] | "Derick" | "Xavier" | [] | [Fiche1("Derick", "Maxime"), Fiche2("Dubruille", "Xavier"), Fiche3("Kabasele", "Greg")] | même nom, prénom différent | test_meme_nom_prenom_different |
+| [Fiche1("Derick", "Maxime"), Fiche2("Dubruille", "Xavier"), Fiche3("Kabasele", "Greg")] | "Thiel" | "Valentin" | [] | [Fiche1("Derick", "Maxime"), Fiche2("Dubruille", "Xavier"), Fiche3("Kabasele", "Greg")] | cas normal, pas de correspondance| test_visiteur_inconnu |
+| [Fiche1("Derick", "Maxime"), Fiche2("Dubruille", "Maxime")] | "Derick" | "Maxime" | [Fiche1("Derick", "Maxime")] | [Fiche1("Derick", "Maxime"), Fiche2("Dubruille", "Maxime")] | cas limite, même prénom mais nom différent donc pas de correspondance | test_meme_prenom_nom_different |
+| [Fiche1("Derick", "Maxime")] | "Maxime" | "Derick" | [] | [Fiche1("Derick", "Maxime")] | cas limite, nom et prénom inversés | test_nom_prenom_inverse |
+| [Fiche1("Derick", "Maxime")] | "" | "Maxime" | [] | [Fiche1("Derick", "Maxime")] | cas limite, nom vide| test_nom_vide |
+| [Fiche1("Derick", "Maxime")] | "Derick" | "" | [] | [Fiche1("Derick", "Maxime")] | cas limite, prénom vide | test_prenom_vide |
+| [Fiche1("Derick", "Maxime", 2026-11-14), Fiche2("Derick", "Maxime", 2022-01-01), Fiche3("Derick", "Maxime", 2024-06-01)] | "Derick" | "Maxime" | [Fiche1("Derick", "Maxime", 2026-11-14), Fiche2("Derick", "Maxime", 2022-01-01), Fiche3("Derick", "Maxime", 2024-06-01)] | [Fiche2("Derick", "Maxime", 2022-01-01), Fiche3("Derick", "Maxime", 2024-06-01), Fiche1("Derick", "Maxime", 2026-11-14)] | cas normal, test du tri chronologique| test_plusieurs_fiches_triees |
 
 ---
 
