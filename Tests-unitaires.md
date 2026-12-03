@@ -292,6 +292,7 @@ Renvoie la liste des fiches qui ont le résultat Resultat.A_SUIVRE
 ### Pointeur vers le code
 
 [Lien](https://github.com/LouisDGD/Projet-Dev-2/blob/e9ece80324481db32e85cbbe15b064d689c7fd06/project/domaine/registre.py#LXX)
+
 ---
 
 ### Tableau valeurs entrée/sortie
