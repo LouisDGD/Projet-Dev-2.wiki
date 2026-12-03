@@ -228,9 +228,9 @@ def modifier_diagnostic(self, diagnostic: str) -> None:
 |:---|:---|:---|:---|:---|:---|
 |None|"nouveau diag"|Aucune|"nouveau diag"|cas nominal, fiche vide|test_modifier_fiche_vide|
 |"diag existant"|"nouveau diag"|Aucune|"nouveau diag"|cas nominal, remplacement|test_modifier_fiche_remplie|
-|"Diag existant"|"   nouveau diag"|Aucune|"nouveau diag"|test du strip avec du texte|test_modifier_fiche_avec_texte_strip|
-|"Diag existant"|"   "|ValueError|"Diag existant"|test du strip sans texte|test_modifier_fiche_sans_texte_strip|
-|"Diag existant"|54|TypeError|"Diag existant"|type invalide|test_type_invalide|
+|"diag existant"|"   nouveau diag"|Aucune|"nouveau diag"|test du strip avec du texte|test_modifier_fiche_avec_texte_strip|
+|"diag existant"|"   "|ValueError|"diag existant"|test du strip sans texte|test_modifier_fiche_sans_texte_strip|
+|"diag existant"|54|TypeError|"diag existant"|type invalide|test_type_invalide|
 |None|""|ValueError|None|valeur limite pour la chaine vide|test_chaine_vide|
 |None|"autres attributs?"|Aucune|"autres attributs?"|Est-ce que les autres attributs changent?|test_non_modification_attributs|
 
