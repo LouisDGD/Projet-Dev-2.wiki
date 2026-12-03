@@ -269,7 +269,7 @@ def modifier_diagnostic(self, diagnostic: str) -> None:
 
 ### Pointeur vers le code
 
-[Lien](https://github.com/LouisDGD/Projet-Dev-2/blob/e9ece80324481db32e85cbbe15b064d689c7fd06/project/domaine/fiche.py#XX)
+[Lien](https://github.com/LouisDGD/Projet-Dev-2/blob/4216b272d3840ddd765cbdacbc3c56cadce213c0/project/tests/fiche.py#L9-51)
 
 ---
 
@@ -312,7 +312,7 @@ def rappel_a_suivre(self) -> list[Fiche]:
 
 ### Pointeur vers le code
 
-[Lien](https://github.com/LouisDGD/Projet-Dev-2/blob/e9ece80324481db32e85cbbe15b064d689c7fd06/project/domaine/registre.py#LXX)
+[Lien](https://github.com/LouisDGD/Projet-Dev-2/blob/4216b272d3840ddd765cbdacbc3c56cadce213c0/project/tests/registre.py#L34-62)
 
 ---
 
@@ -352,7 +352,7 @@ Renvoie la liste des fiches qui ont le résultat Resultat.A_SUIVRE
 
 ### Pointeur vers le code
 
-[Lien](https://github.com/LouisDGD/Projet-Dev-2/blob/e9ece80324481db32e85cbbe15b064d689c7fd06/project/domaine/registre.py#LXX)
+[Lien](https://github.com/LouisDGD/Projet-Dev-2/blob/4216b272d3840ddd765cbdacbc3c56cadce213c0/project/tests/registre.py#L65-117)
 
 ---
 
