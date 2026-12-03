@@ -1,104 +1,155 @@
 # Degand Louis
 
-Info utilisation IA
+Les tests de `modifier_resultat` et de `suppression_infos_personnelles` ont été générés avec l'aide de Claude (Anthropic), puis relus et exécutés par moi, sur base de deux tests écrits pour chacun par moi . Les tests de `prendre_en_charge` ont été écrits entièrelent par moi, Ce rapport (du moins ma partie) a été mis en forme avec l'aide de Claude sur base d'un brouillon fourni.
 
-## Méthode 1 :
+Tous les tests se trouvent dans `project/tests/testsUnit.py` et se lancent depuis `project/` avec :
+
+```
+python -m unittest tests.testsUnit -v
+```
+
+## Méthode 1 : modifier_resultat
 
 ### Signature
 
 ```
-
+def modifier_resultat(self, resultat: Resultat) -> None:
 ```
 
 ---
 
 ### Pointeur vers le code
 
-Lien
+[Lien](https://github.com/LouisDGD/Projet-Dev-2/blob/93cf6eb1086d45e3df297acbf3008d528136514f/project/domaine/fiche.py#L115)
 
 ---
 
 ### Tableau valeurs entrée/sortie
 
-| État initial / entrée 1 | Entrée / paramètre 2 | Valeur de retour | Effet / état final 1 | État final 2 |
-|:---|:---|:---|:---|:---|
-| | | | | |
-| | | | | |
-| | | | | |
+| Résultat avant | Argument | Exception attendue | Résultat après | État après | Origine de la valeur | Nom du test |
+|:---|:---|:---|:---|:---|:---|:---|
+| None | Resultat.REPARE | Aucune | Resultat.REPARE | Etat.TERMINE | cas nominal, premier résultat | testPremierResultat |
+| None | Resultat.NON_REPARABLE | Aucune | Resultat.NON_REPARABLE | Etat.TERMINE | cas nominal, l'état passe à terminé | testEtatPasseATermine |
+| Resultat.A_SUIVRE | Resultat.REPARE | Aucune | Resultat.REPARE | Etat.TERMINE | cas normal, objet revenu puis réparé | testASuivreVersRepare |
+| Resultat.REPARE | Resultat.NON_REPARABLE | ValueError | Resultat.REPARE | inchangé | objet déjà réparé | testDejaRepareRefuse |
+| Resultat.A_SUIVRE | Resultat.A_SUIVRE | ValueError | Resultat.A_SUIVRE | inchangé | même résultat qu'avant | testMemeResultatRefuse |
+| None | "réparé" | TypeError | None | inchangé | type invalide (texte au lieu d'un Resultat) | testTexteRefuse |
+| None | None | TypeError | None | inchangé | cas limite, argument None | testNoneRefuse |
 
 ---
 
 ### Spécification PRE/POST
 
 ```
-
+Modifie le resultat F-03 et passe l'état de l'intervention de cette session à terminé
+PRE : aucune.
+POST : la fiche contient un resultat qui correspond à l'un des membres.
+L'attribut état devient Etat.TERMINE
+Les autres attributs sont inchangés.
+Ne renvoie rien.
+Exceptions :
+     TypeError si le resultat n'est pas un membre de Resultat
+     ValueError si le resultat est deja Resultat.REPARE
+     ValueError si le resultat est identique au résultat actuel
+Dans ces cas, resultat et état ne sont pas changés
 ```
 
 ---
 
-## Méthode 2 :
+## Méthode 2 : suppression_infos_personnelles
+
 ### Signature
 
 ```
-
+@staticmethod
+def suppression_infos_personnelles(fiches: list[Fiche], date: datetime | None = None) -> list[Fiche]:
 ```
 
 ---
 
 ### Pointeur vers le code
 
-Lien
+[Lien](https://github.com/LouisDGD/Projet-Dev-2/blob/93cf6eb1086d45e3df297acbf3008d528136514f/project/domaine/registre.py#L95)
 
 ---
 
 ### Tableau valeurs entrée/sortie
 
-| État initial / entrée 1 | Entrée / paramètre 2 | Valeur de retour | Effet / état final 1 | État final 2 |
+La date de référence est fixée au 03/12/2026 12:00 pour que les tests ne dépendent pas de l'heure réelle. « Visite il y a X j » est la `date_arrivee` de la fiche par rapport à cette date. Tous les visiteurs ont un email et un téléphone.
+
+| fiches | Valeur de retour | État final des visiteurs | Origine de la valeur | Nom du test |
 |:---|:---|:---|:---|:---|
-| | | | | |
-| | | | | |
-| | | | | |
+| [] | [] | / | cas limite, liste vide | testListeVide |
+| [Fiche1(visiteur 1, accord, il y a 30 j)] | [] | coordonnées gardées | cas normal, visite récente | testVisiteRecenteGardee |
+| [Fiche1(visiteur 1, accord, il y a 400 j)] | [Fiche1] | accord False, email et tél. None | cas nominal, visite de plus d'un an | testVisiteAncienneEffacee |
+| [Fiche1(visiteur 1, accord, il y a 400 j)] | [Fiche1] | email None | vérifie l'effacement réel de l'email | testEmailEfface |
+| [Fiche1(visiteur 1, accord, il y a 364 j)] | [] | coordonnées gardées | valeur limite, juste sous un an | testJusteSousUnAn |
+| [Fiche1(visiteur 1, accord, il y a 365 j)] | [Fiche1] | coordonnées effacées | valeur limite, pile un an | testPileUnAn |
+| [Fiche1(visiteur 1, sans accord, il y a 400 j)] | [] | rien à effacer | visiteur sans accord | testSansAccordIgnore |
+| [Fiche1(visiteur 1, accord, il y a 500 j), Fiche2(visiteur 1, accord, il y a 10 j)] | [] | coordonnées gardées | la dernière visite compte, pas la plus ancienne | testVisiteRecenteProtegeAncienne |
+| [Fiche1(visiteur 1, accord, il y a 400 j), Fiche2(visiteur 2, accord, il y a 10 j)] | [Fiche1] | visiteur 1 effacé, visiteur 2 gardé | deux visiteurs traités séparément | testDeuxVisiteursSepares |
 
 ---
 
 ### Spécification PRE/POST
 
 ```
-
+Efface les coordonnées des visiteurs dont la dernière visite date d'un an ou plus (RGPD).
+PRE : chaque fiche de fiches a une date_arrivee de type datetime.
+      date est un datetime ou None (None = maintenant).
+POST : pour chaque visiteur avec accord dont la fiche la plus récente date
+       d'au moins 365 jours avant date, accord devient False et email
+       et num_tel deviennent None.
+       Renvoie la liste des fiches modifiées (à sauvegarder),
+       ou une liste vide si aucune fiche n'est concernée.
+       Les visiteurs sans accord et les visites récentes ne sont pas modifiés.
 ```
+
+Remarque : si deux fiches partagent le même objet `Visiteur`, seule la première est renvoyée. Après le premier effacement, `accord` vaut `False` et la deuxième fiche est ignorée, donc elle ne serait pas re-sauvegardée.
 
 ---
 
-## Méthode 3 :
+## Méthode 3 : prendre_en_charge
 
 ### Signature
 
 ```
-
+def prendre_en_charge(self, reparateur: Reparateur) -> None:
 ```
 
 ---
 
 ### Pointeur vers le code
 
-Lien
+[Lien](https://github.com/LouisDGD/Projet-Dev-2/blob/93cf6eb1086d45e3df297acbf3008d528136514f/project/domaine/fiche.py#L136)
+
 ---
 
 ### Tableau valeurs entrée/sortie
 
-| État initial / entrée 1 | Entrée / paramètre 2 | Valeur de retour | Effet / état final 1 | État final 2 |
-|:---|:---|:---|:---|:---|
-| | | | | |
-| | | | | |
-| | | | | |
+| État avant | Réparateur avant | Argument | Exception attendue | Réparateur après | État après | Origine de la valeur | Nom du test |
+|:---|:---|:---|:---|:---|:---|:---|:---|
+| Etat.EN_ATTENTE | None | Reparateur("Degand", "Louis", "IA") | Aucune | Reparateur("Degand", "Louis", "IA") | Etat.EN_COURS | cas nominal, le réparateur est enregistré | testReparateurEnregistre |
+| Etat.EN_ATTENTE | None | Reparateur("Degand", "Louis", "IA") | Aucune | Reparateur("Degand", "Louis", "IA") | Etat.EN_COURS | cas nominal, l'état passe à en cours | testEtatEnCours |
+| Etat.EN_COURS | Reparateur("Degand", "Louis", "IA") | Reparateur("Martin", "Loic", "Velo") | ValueError | Reparateur("Degand", "Louis", "IA") | Etat.EN_COURS | objet déjà pris en charge | testDejaPrisEnChargeRefuse |
 
 ---
 
 ### Spécification PRE/POST
 
 ```
-
+Inscrit le réparateur qui prend en charge l'objet.
+PRE : aucune.
+POST : la fiche contient le réparateur reçu et son état est Etat.EN_COURS.
+Exceptions :
+    TypeError si reparateur n'est pas un Reparateur
+    ValueError si le nom du réparateur est vide
+    ValueError si la fiche n'est pas Etat.EN_ATTENTE
+    Dans ce cas, la fiche n'est pas modifiée.
 ```
+
+Remarque : la vérification « nom du réparateur vide » ne peut pas être testée. Le constructeur de `Reparateur` refuse déjà un nom vide ou fait d'espaces, donc on ne peut pas créer de réparateur qui atteigne cette ligne.
+
 
 # Thiel Valentin
 
