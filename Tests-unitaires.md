@@ -206,7 +206,7 @@ Lien
 
 Aucune IA n'a été utilisée, ni pour la création, ni pour la vérification.
 
-## Méthode 1 :
+## Méthode 1 : ajout_file_attente
 
 ### Signature
 
@@ -242,7 +242,7 @@ def ajout_file_attente(self, fiche: Fiche) -> None:
 
 ---
 
-## Méthode 2 :
+## Méthode 2 : rappel_a_suivre
 ### Signature 
 
 ```
@@ -279,7 +279,7 @@ Renvoie la liste des fiches qui ont le résultat Resultat.A_SUIVRE
 
 ---
 
-## Méthode 3 :
+## Méthode 3 : trouver_fiche
 
 ### Signature
 
