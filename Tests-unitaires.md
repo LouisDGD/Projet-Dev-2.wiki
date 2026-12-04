@@ -153,105 +153,144 @@ Remarque : la vérification « nom du réparateur vide » ne peut pas être test
 
 # Thiel Valentin
 
-Info utilisation IA
+Ces spécifications ont été rédigées par moi-même. Le code des tests unitaires associé a été rédigé en collaboration avec l'IA Claude Opus 5.5 en effort moyen.
 
-## Méthode 1 :
+Tous les tests se trouvent dans `project/tests/registre.py` et se lancent depuis `project/` avec :
+
+```
+python -m unittest tests.registre -v
+```
+
+## Méthode 1 : trouver_par_id
 
 ### Signature
 
 ```
-
+def trouver_par_id(self, id_fiche: int) -> Fiche | None:
 ```
 
 ---
 
 ### Pointeur vers le code
 
-Lien
+[Lien](https://github.com/LouisDGD/Projet-Dev-2/blob/b446bc31d10e727771a568e7927b969098b78403/project/tests/registre.py#L120)
 
 ---
 
 ### Tableau valeurs entrée/sortie
 
-| État initial / entrée 1 | Entrée / paramètre 2 | Valeur de retour | Effet / état final 1 | État final 2 |
-|:---|:---|:---|:---|:---|
-| | | | | |
-| | | | | |
-| | | | | |
+| État initial file_attente | id_fiche | Valeur de retour | État final file_attente | Origine de la valeur | Nom du test |
+|:---|:---|:---|:---|:---|:---|
+| [] | 20 | None | [] | cas limite, registre vide | testRegistreVide |
+| [Fiche20, Fiche30, Fiche40] | 30 | Fiche30 | [Fiche20, Fiche30, Fiche40] | cas nominal, id existant | testIdTrouve |
+| [Fiche20, Fiche30, Fiche40] | 20 | Fiche20 | [Fiche20, Fiche30, Fiche40] | cas limite, première fiche | testPremiereFiche |
+| [Fiche20, Fiche30, Fiche40] | 99 | None | [Fiche20, Fiche30, Fiche40] | id inexistant | testIdInexistant |
+| [Fiche20, Fiche30, Fiche40] | "30" | None | [Fiche20, Fiche30, Fiche40] | type invalide, texte au lieu d'un entier | testIdTexte |
+| [Fiche20, Fiche30, Fiche40] | 30 | Fiche30 | [Fiche20, Fiche30, Fiche40] | la liste n'est pas modifiée | testRegistreNonModifie |
 
 ---
 
 ### Spécification PRE/POST
 
 ```
-
+Renvoie la fiche dont l'id est donné.
+PRE : aucune.
+POST : renvoie la fiche de file_attente dont l'id vaut id_fiche,
+       ou None si aucune fiche ne correspond.
+       file_attente n'est pas modifiée.
 ```
 
 ---
 
-## Méthode 2 :
+## Méthode 2 : trouver_visiteur
+
 ### Signature
 
 ```
-
+def trouver_visiteur(self, nom, prenom):
 ```
 
 ---
 
 ### Pointeur vers le code
 
-Lien
+[Lien](https://github.com/LouisDGD/Projet-Dev-2/blob/b446bc31d10e727771a568e7927b969098b78403/project/tests/registre.py#L156)
 
 ---
 
 ### Tableau valeurs entrée/sortie
 
-| État initial / entrée 1 | Entrée / paramètre 2 | Valeur de retour | Effet / état final 1 | État final 2 |
-|:---|:---|:---|:---|:---|
-| | | | | |
-| | | | | |
-| | | | | |
+| État initial file_attente | nom | prenom | Valeur de retour | Origine de la valeur | Nom du test |
+|:---|:---|:---|:---|:---|:---|
+| [] | "Derick" | "Maxime" | None | cas limite, registre vide | testRegistreVide |
+| [Fiche1(Derick Maxime), Fiche2(Dubruille Xavier)] | "Derick" | "Maxime" | Visiteur(Derick Maxime) | cas nominal | testVisiteurTrouve |
+| [Fiche1(Derick Maxime), Fiche2(Dubruille Xavier)] | "derick" | "MAXIME" | Visiteur(Derick Maxime) | majuscules différentes | testMinuscules |
+| [Fiche1(Derick Maxime), Fiche2(Dubruille Xavier)] | "Dubruille" | "Xavier" | Visiteur(Dubruille Xavier) | visiteur d'une autre fiche que la première | testDeuxiemeVisiteur |
+| [Fiche1(Derick Maxime), Fiche2(Dubruille Xavier)] | "Derick" | "Xavier" | None | même nom, prénom différent | testPrenomDifferent |
+| [Fiche1(Derick Maxime), Fiche2(Dubruille Xavier)] | "Thiel" | "Valentin" | None | visiteur inconnu | testVisiteurInconnu |
+| [Fiche1(Derick Maxime), Fiche2(Dubruille Xavier)] | " Derick" | "Maxime" | None | cas limite, les espaces ne sont pas retirés | testEspacesNonIgnores |
+
+Dans tous les cas, file_attente n'est pas modifiée.
 
 ---
 
 ### Spécification PRE/POST
 
 ```
-
+Renvoie le visiteur dont le nom et le prénom sont donnés.
+PRE : nom et prenom sont des str.
+POST : renvoie le visiteur de la première fiche de file_attente dont le visiteur
+       a le nom et le prénom donnés, sans tenir compte des majuscules,
+       ou None si aucune fiche ne correspond.
+       Les espaces autour du nom et du prénom ne sont pas retirés.
+       file_attente n'est pas modifiée.
 ```
+
+Remarque : la docstring actuelle de la méthode indique qu'elle renvoie « la fiche du visiteur », alors qu'elle renvoie le visiteur (`fiche.visiteur`).
 
 ---
 
-## Méthode 3 :
+## Méthode 3 : retire_file_attente
 
 ### Signature
 
 ```
-
+def retire_file_attente(self, fiche: Fiche) -> None:
 ```
 
 ---
 
 ### Pointeur vers le code
 
-Lien
+[Lien](https://github.com/LouisDGD/Projet-Dev-2/blob/b446bc31d10e727771a568e7927b969098b78403/project/tests/registre.py#L193)
+
 ---
 
 ### Tableau valeurs entrée/sortie
 
-| État initial / entrée 1 | Entrée / paramètre 2 | Valeur de retour | Effet / état final 1 | État final 2 |
-|:---|:---|:---|:---|:---|
-| | | | | |
-| | | | | |
-| | | | | |
+| État initial file_attente | fiche | Exception attendue | État final file_attente | Origine de la valeur | Nom du test |
+|:---|:---|:---|:---|:---|:---|
+| [Fiche20, Fiche30, Fiche40] | Fiche30 | Aucune | [Fiche20, Fiche40] | cas nominal | testFicheRetiree |
+| [Fiche20, Fiche30, Fiche40] | Fiche20 | Aucune | [Fiche30, Fiche40] | cas limite, première fiche | testRetirePremiere |
+| [Fiche20] | Fiche20 | Aucune | [] | cas limite, dernière fiche du registre | testDerniereFicheRetiree |
+| [Fiche20, Fiche30, Fiche40] | Fiche99 | ValueError | [Fiche20, Fiche30, Fiche40] | fiche absente du registre | testFicheAbsente |
+| [] | Fiche20 | ValueError | [] | cas limite, registre vide | testRegistreVide |
+| [Fiche20, Fiche30, Fiche40] | autre objet Fiche avec l'id 30 | Aucune | [Fiche20, Fiche40] | la comparaison se fait sur l'id, pas sur l'objet | testMemeIdAutreObjet |
 
 ---
 
 ### Spécification PRE/POST
 
 ```
-
+Retire une fiche de la file d'attente.
+PRE : fiche a un attribut id.
+POST : la première fiche de file_attente dont l'id est celui de fiche est retirée.
+       Les autres fiches sont inchangées. Ne renvoie rien.
+Exceptions :
+     ValueError si aucune fiche de file_attente n'a cet id.
+     Dans ce cas, file_attente n'est pas modifiée.
 ```
+
 
 # Martin Loïc
 
