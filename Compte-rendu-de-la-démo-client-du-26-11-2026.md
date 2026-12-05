@@ -33,3 +33,5 @@ Ce TUI comprenait différentes fonctionnalités :
 Nous comptons modifier notre domaine pour prendre en compte la nouvelle RM.
 Ensuite, nous allons corriger toutes nos erreurs et améliorer le TUI en effectuant toutes les améliorations
 Enfin, nous mettrons en place la nouvelle fonctionnalité.
+
+# Améliorations appliquées
