@@ -31,6 +31,7 @@ Ceci est une version temporaire qui est peu détaillée
 | Ajout de la gestion des visiteurs ||
 | Refactor main.py et tui_simple pour bien séparer l'interface du main.py ||
 | Créer le menu de base en GUI |OK (Louis et Loïc)|
+|Fixer la catégorie des objets avec madame Moraud |OK (Loïc)|
 
 ## Semaine 3 : 14/12 – 20/12
 
