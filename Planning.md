@@ -9,12 +9,11 @@ Ceci est une version temporaire qui est peu détaillée
 
  | À faire | Statut (auteur) |
 |------|---------|
-| Corrections du rdv avec Hassan | |
-| Ajout de la fonctionnalité historique visiteur| |
-| Faire la F-09 | |
-| Ajout de la gestion des visiteurs | |
-| Refactor main.py et tui_simple pour bien séparer l'interface du main.py | |
-| Faire les tests unitaires à rendre fin de semaine | |
+| Ajout de la fonctionnalité historique visiteur|Reporté|
+| Faire la F-09 |Reporté|
+| Ajout de la gestion des visiteurs |Reporté|
+| Refactor main.py et tui_simple pour bien séparer l'interface du main.py |Reporté|
+| Faire les tests unitaires à rendre fin de semaine |OK (tous)|
 
 
 ## Semaine 2 : 07/12 – 13/12
@@ -23,10 +22,15 @@ Ceci est une version temporaire qui est peu détaillée
 
  | À faire | Statut (auteur)|
 |------|---------|
+| Corrections du rdv avec Hassan | |
 | Faire la F-05 | |
 | Faire la F-06 | |
 | Faire la F-07 | |
-| Créer le menu de base en GUI | |
+| Ajout de la fonctionnalité historique visiteur||
+| Faire la F-09 ||
+| Ajout de la gestion des visiteurs ||
+| Refactor main.py et tui_simple pour bien séparer l'interface du main.py ||
+| Créer le menu de base en GUI |OK (Louis et Loïc)|
 
 ## Semaine 3 : 14/12 – 20/12
 
@@ -36,13 +40,5 @@ Ceci est une version temporaire qui est peu détaillée
 |------|---------|
 | Finir le GUI | |
 | Lier le GUI et le TUI | |
-
-## Semaine 4 : 21/12 – 27/12
-
-
-**Objectif de la semaine :**
-
-| À faire | Statut (auteur)|
-|------|---------|
 | Corriger les diagrammes de classe | |
 | Vérifier et modifier le cachier des charges | |
