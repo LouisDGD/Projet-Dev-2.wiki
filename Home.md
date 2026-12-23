@@ -19,3 +19,5 @@ Lien rapide vers les différentes parties :
 * Les [tests unitaires](Tests-unitaires)
 * L' [historique des versions déjà corrigées](Historique-des-versions)
 * L'[historique des conversations avec la cliente](Historique-de-la-conversation-avec-la-cliente-Mme-Moreau)
+* L'[analyse réflexive individuelle](Analyse-réflexive-individuelle)
+* L'[expérimentation et les usages de l'IA](Expérimentation-et-usages-de-l'IA)
