@@ -90,6 +90,8 @@ L’IA Claude Opus 5.5 en effort moyen a été utilisée pour vérifier la cohé
 
 def prendre_en_charge(self, reparateur: Reparateur) -> None
 
+Inscrit le réparateur qui prend en charge l'objet et passe la fiche en cours (EF-02.2, EF-02.3).
+
 ### Pointeur vers le code
 
 [prendre_en_charge](https://github.com/LouisDGD/Projet-Dev-2/blob/bb1af807b61fb16ed33cc59d7962f99673506f8d/project/domaine/fiche.py#L59)
@@ -112,8 +114,7 @@ def prendre_en_charge(self, reparateur: Reparateur) -> None
 	  - TypeError si reparateur n'est pas un Reparateur
 	  - ValueError si le nom du réparateur est vide
 	  - ValueError si l'état de la fiche n'est pas Etat.EN_ATTENTE
-	  Dans ce cas, la fiche n'est pas changée.
-
+	  Dans ces cas, la fiche n'est pas changée.
 ---
 
 ## Méthode 2 : fiches_par_ordre_arrivee
@@ -121,6 +122,8 @@ def prendre_en_charge(self, reparateur: Reparateur) -> None
 ### Signature
 
 def fiches_par_ordre_arrivee(self) -> list[Fiche]
+
+Renvoie les fiches de la file d'attente, de la plus ancienne à la plus récente (EF-01.3).
 
 ### Pointeur vers le code
 
@@ -133,13 +136,16 @@ def fiches_par_ordre_arrivee(self) -> list[Fiche]
 | [] | [] | [] |
 | [Fiche1(datetime(2026, 11, 14, 14, 30))] | [Fiche1] | [Fiche1] |
 | [Fiche1(datetime(2026, 11, 14, 14, 30)), Fiche2(datetime(2026, 11, 14, 14, 5)), Fiche3(datetime(2026, 11, 14, 14, 15))] | [Fiche2, Fiche3, Fiche1] | [Fiche1, Fiche2, Fiche3] |
+| [Fiche1(datetime(2026, 11, 14, 14, 30)), Fiche2(datetime(2026, 11, 14, 14, 30))] | [Fiche1, Fiche2] | [Fiche1, Fiche2] |
 
 ### Spécification PRE/POST
 
-	PRE: chaque fiche de file_attente a une date_arrivee de type datetime.
+	PRE: aucune.
 	POST: renvoie une nouvelle liste contenant toutes les fiches de file_attente,
 	triées par date_arrivee croissante.
-        file_attente n’est pas modifiée.
+	Les fiches qui ont la même date_arrivee gardent leur ordre dans file_attente.
+	Renvoie une liste vide si file_attente est vide.
+	file_attente n'est pas modifiée.
 	Exceptions: aucune.
 
 ---
@@ -150,26 +156,33 @@ def fiches_par_ordre_arrivee(self) -> list[Fiche]
 
 def trouver_fiche(self, nom_visiteur: str, prenom_visiteur: str) -> list[Fiche]
 
+Renvoie toutes les fiches d'un visiteur à partir de son nom et de son prénom (EF-04.1).
+
 ### Pointeur vers le code
 
 [trouver_fiche](https://github.com/LouisDGD/Projet-Dev-2/blob/bb1af807b61fb16ed33cc59d7962f99673506f8d/project/domaine/registre.py#L64)
 
 ### Tableau valeurs entrée/sortie
 
-| État initial file_attente | nom_visiteur | prenom_visiteur | Valeur de retour | État final file_attente |
-|---|---|---|---|---|
-| [] | "DERICK" | "Maxime" | [] | [] |
-| [Fiche1("DERICK", "Maxime"), Fiche2("DUBRUILLE", "Xavier"), Fiche3("KABASELE", "Greg")] | "DERICK" | "Maxime" | [Fiche1] | [Fiche1, Fiche2, Fiche3] |
-| [Fiche1("DERICK", "Maxime"), Fiche2 ("DUBRUILLE", "Xavier"), Fiche3 ("KABASELE", "Greg")] | " derick " | "MAXIME" | [Fiche1] | [Fiche1, Fiche2, Fiche3] |
-| [Fiche1("DERICK", "Maxime"), Fiche2("DUBRUILLE", "Xavier"), Fiche3("KABASELE", "Greg")] | "DERICK" | "Xavier" | [] | [Fiche1, Fiche2, Fiche3] |
-| [Fiche1("DERICK", "Maxime"), Fiche2("DUBRUILLE", "Xavier"), Fiche3("KABASELE", "Greg")] | "THIEL" | "Valentin" | [] | [Fiche1, Fiche2, Fiche3] |
+| État initial historique | nom_visiteur | prenom_visiteur | Valeur de retour | Exception | État final historique |
+|---|---|---|---|---|---|
+| [] | "DERICK" | "Maxime" | [] | Aucune | [] |
+| [Fiche1("DERICK", "Maxime"), Fiche2("DUBRUILLE", "Xavier"), Fiche3("KABASELE", "Greg")] | "DERICK" | "Maxime" | [Fiche1] | Aucune | [Fiche1, Fiche2, Fiche3] |
+| [Fiche1("DERICK", "Maxime"), Fiche2("DUBRUILLE", "Xavier"), Fiche3("KABASELE", "Greg")] | " derick " | "MAXIME" | [Fiche1] | Aucune | [Fiche1, Fiche2, Fiche3] |
+| [Fiche1("DERICK", "Maxime"), Fiche2("DUBRUILLE", "Xavier"), Fiche3("KABASELE", "Greg")] | "DERICK" | "Xavier" | [] | Aucune | [Fiche1, Fiche2, Fiche3] |
+| [Fiche1("DERICK", "Maxime"), Fiche2("DUBRUILLE", "Xavier"), Fiche3("KABASELE", "Greg")] | "THIEL" | "Valentin" | [] | Aucune | [Fiche1, Fiche2, Fiche3] |
+| [Fiche1("DERICK", "Maxime", 14/11/2026), Fiche2("DERICK", "Maxime", 01/01/2022)] | "DERICK" | "Maxime" | [Fiche2, Fiche1] | Aucune | [Fiche1, Fiche2] |
+| [Fiche1("DERICK", "Maxime"), Fiche2("DUBRUILLE", "Xavier"), Fiche3("KABASELE", "Greg")] | 123 | "Maxime" | / | TypeError | [Fiche1, Fiche2, Fiche3] |
+| [Fiche1("DERICK", "Maxime"), Fiche2("DUBRUILLE", "Xavier"), Fiche3("KABASELE", "Greg")] | "DERICK" | None | / | TypeError | [Fiche1, Fiche2, Fiche3] |
 
 ### Spécification PRE/POST
 
-	PRE: nom_visiteur et prenom_visiteur sont des str.
-	POST: renvoie une nouvelle liste contenant toutes les fiches dont le visiteur a le nom et le prénom donnés, sans tenir compte des majuscules ni des espaces autour. Les fiches sont triées par date_arrivee croissante. Renvoie une liste vide si aucune fiche ne correspond.
-	file_attente n'est pas modifiée.
-	Exceptions: aucune.
+	PRE: aucune.
+	POST: renvoie une nouvelle liste contenant toutes les fiches de historique dont le visiteur a le nom et le prénom donnés, sans tenir compte des majuscules ni des espaces autour. Les fiches sont triées par date_arrivee croissante. Renvoie une liste vide si aucune fiche ne correspond.
+	historique n'est pas modifié.
+	Exceptions:
+	  - TypeError si nom_visiteur ou prenom_visiteur n'est pas un str.
+	  Dans ce cas, historique n'est pas modifié.
 ---
 # Martin Loïc
 
