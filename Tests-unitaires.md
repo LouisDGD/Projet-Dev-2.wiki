@@ -214,7 +214,7 @@ def trouver_visiteur(self, nom, prenom):
 
 ### Pointeur vers le code
 
-[Lien](https://github.com/LouisDGD/Projet-Dev-2/blob/b446bc31d10e727771a568e7927b969098b78403/project/tests/registre.py#L156)
+[Lien](https://github.com/LouisDGD/Projet-Dev-2/blob/5cefbd1e092378444ecd31d1a28a59863fcb8336/project/tests/registre.py#L156)
 
 ---
 
