@@ -11,4 +11,5 @@ Lien rapide vers les différentes parties :
 * Le [compte rendu de la démo-client](Compte-rendu-de-la-démo-client-du-26-11-2026)
 * Le [planning](Planning)
 * Les [tests unitaires](Tests-unitaires)
+* L' [historique des versions déjà corrigées](Historique-des-versions)
 * L'[historique des conversations avec la cliente](Historique-de-la-conversation-avec-la-cliente-Mme-Moreau)
