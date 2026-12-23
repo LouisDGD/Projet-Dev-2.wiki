@@ -1,3 +1,9 @@
+**Groupe :** 2TL1-3
+
+**Contributeurs :** Louis Degand, Loïc Martin, Valentin Thiel
+
+**Thème :** Repair Café « La Clé à Molette » à Forest
+
 Ce wiki reprend toute la documentation du projet de développement informatique II portant sur le Repair Café.
 
 Lien rapide vers les différentes parties :
