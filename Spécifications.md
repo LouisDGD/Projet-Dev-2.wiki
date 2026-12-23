@@ -94,7 +94,7 @@ Inscrit le réparateur qui prend en charge l'objet et passe la fiche en cours (E
 
 ### Pointeur vers le code
 
-[prendre_en_charge](https://github.com/LouisDGD/Projet-Dev-2/blob/bb1af807b61fb16ed33cc59d7962f99673506f8d/project/domaine/fiche.py#L59)
+[prendre_en_charge](https://github.com/LouisDGD/Projet-Dev-2/blob/5cefbd1e092378444ecd31d1a28a59863fcb8336/project/domaine/fiche.py#L145)
 
 ### Tableau valeurs entrée/sortie
 
@@ -127,7 +127,7 @@ Renvoie les fiches de la file d'attente, de la plus ancienne à la plus récente
 
 ### Pointeur vers le code
 
-[fiches_par_ordre_arrivee](https://github.com/LouisDGD/Projet-Dev-2/blob/bb1af807b61fb16ed33cc59d7962f99673506f8d/project/domaine/registre.py#L41)
+[fiches_par_ordre_arrivee](https://github.com/LouisDGD/Projet-Dev-2/blob/5cefbd1e092378444ecd31d1a28a59863fcb8336/project/domaine/registre.py#L55)
 
 ### Tableau valeurs entrée/sortie
 
@@ -160,7 +160,7 @@ Renvoie toutes les fiches d'un visiteur à partir de son nom et de son prénom (
 
 ### Pointeur vers le code
 
-[trouver_fiche](https://github.com/LouisDGD/Projet-Dev-2/blob/bb1af807b61fb16ed33cc59d7962f99673506f8d/project/domaine/registre.py#L64)
+[trouver_fiche](https://github.com/LouisDGD/Projet-Dev-2/blob/5cefbd1e092378444ecd31d1a28a59863fcb8336/project/domaine/registre.py#L78)
 
 ### Tableau valeurs entrée/sortie
 
